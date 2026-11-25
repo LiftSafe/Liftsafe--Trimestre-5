@@ -38,6 +38,7 @@ import { informeService } from '../services/informeService';
 import { ascensorService } from '../services/ascensorService';
 import { usuarioService } from '../services/usuarioService';
 import { API_BASE_URL } from '../config/api';
+import { hoyLocal } from '../utils/fechas';
 
 const NIVELES_RIESGO = ['Bajo', 'Medio', 'Alto', 'Crítico'];
 const TIPOS_OBSERVACION = ['Preventiva', 'Correctiva', 'Urgente'];
@@ -721,7 +722,7 @@ export default function Inspections() {
     // FIX: este campo tampoco tenia limite -> se podia crear una inspeccion
     // "nueva" con fecha ya pasada (el backend si la rechaza, pero conviene
     // avisar antes de llamarlo).
-    const hoyStr = new Date().toISOString().slice(0, 10);
+    const hoyStr = hoyLocal();
     if (newInspection.fecha_programada && newInspection.fecha_programada < hoyStr) {
       showMessage('No se puede agendar en una fecha anterior a hoy', 'error');
       return;
@@ -1233,7 +1234,7 @@ export default function Inspections() {
               fullWidth
               slotProps={{
                 inputLabel: { shrink: true },
-                htmlInput: { min: new Date().toISOString().slice(0, 10) },
+                htmlInput: { min: hoyLocal() },
               }}
               value={newInspection.fecha_programada}
               onChange={(e) => setNewInspection({ ...newInspection, fecha_programada: e.target.value })}
