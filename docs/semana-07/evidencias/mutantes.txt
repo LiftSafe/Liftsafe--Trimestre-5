@@ -1,0 +1,386 @@
+﻿=== mutantes.txt  2026-11-24 20:25:44 ===
+=== Mutante M1 (flujo 1) en LiftSafe_FrontendV2\src\pages\Login.jsx
+    antes:   'Ingresando...' : 'Iniciar sesión'
+    despues: 'Ingresando...' : 'Entrar'
+[WebServer] INFO:     Started server process [36368]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+Running 4 tests using 3 workers
+
+  ✓  1 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de cliente por API (303ms)
+  ✓  2 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de admin por API (284ms)
+  ✓  3 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de asesor por API (278ms)
+  ✘  4 [chromium] › tests\flujo1-acceso.spec.js:26:3 › Flujo 1 · Iniciar sesión y acceso por rol › con una contraseña incorrecta muestra el error y no entra (30.0s)
+
+
+  1) [chromium] › tests\flujo1-acceso.spec.js:26:3 › Flujo 1 · Iniciar sesión y acceso por rol › con una contraseña incorrecta muestra el error y no entra 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Iniciar sesión' })
+
+
+       at ..\pages\LoginPage.js:19
+
+      17 |     await this.correo.fill(correo);
+      18 |     await this.contrasena.fill(contrasena);
+    > 19 |     await this.botonIngresar.click();
+         |                              ^
+      20 |   }
+      21 | }
+      22 |
+        at LoginPage.ingresar (C:\src\Liftsafe--Trimestre-5\e2e\pages\LoginPage.js:19:30)
+        at C:\src\Liftsafe--Trimestre-5\e2e\tests\flujo1-acceso.spec.js:30:5
+
+    Error Context: test-results\flujo1-acceso-Flujo-1-·-In-16934-muestra-el-error-y-no-entra-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\flujo1-acceso.spec.js:26:3 › Flujo 1 · Iniciar sesión y acceso por rol › con una contraseña incorrecta muestra el error y no entra 
+  3 passed (37.7s)
+[M1 (flujo 1)] archivo restaurado
+=== Mutante M2 (flujo 2) en LiftSafe_FrontendV2\src\pages\Users.jsx
+    antes:   if (form.password !== form.confirm) {
+    despues: if (false) {
+[WebServer] INFO:     Started server process [45448]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+Running 4 tests using 3 workers
+
+  ✓  3 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de asesor por API (275ms)
+  ✓  2 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de cliente por API (301ms)
+  ✓  1 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de admin por API (350ms)
+  ✘  4 [chromium] › tests\flujo2-crear-cliente.spec.js:51:3 › Flujo 2 · El asesor registra un cliente › si las contraseñas no coinciden avisa sin enviar nada al servidor (16.4s)
+
+
+  1) [chromium] › tests\flujo2-crear-cliente.spec.js:51:3 › Flujo 2 · El asesor registra un cliente › si las contraseñas no coinciden avisa sin enviar nada al servidor 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('dialog', { name: 'Crear cliente' }).getByRole('alert')
+    Expected: "Las contraseñas no coinciden"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByRole('dialog', { name: 'Crear cliente' }).getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Crear cliente' }).getByRole('alert')
+
+
+      61 |     await usuarios.crear();
+      62 |
+    > 63 |     await expect(usuarios.alertaDelDialogo).toHaveText('Las contraseñas no coinciden');
+         |                                             ^
+      64 |     expect(envios).toHaveLength(0);
+      65 |   });
+      66 | });
+        at C:\src\Liftsafe--Trimestre-5\e2e\tests\flujo2-crear-cliente.spec.js:63:45
+
+    Error Context: test-results\flujo2-crear-cliente-Flujo-aa734-sin-enviar-nada-al-servidor-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\flujo2-crear-cliente.spec.js:51:3 › Flujo 2 · El asesor registra un cliente › si las contraseñas no coinciden avisa sin enviar nada al servidor 
+  3 passed (23.2s)
+[M2 (flujo 2)] archivo restaurado
+=== Mutante M3 (flujo 3) en LiftSafe_FrontendV2\src\pages\Solicitudes.jsx
+    antes:   if (!formData.id_ascensor) errors.id_ascensor = 'Selecciona un ascensor';
+    despues: 
+[WebServer] INFO:     Started server process [44080]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+Running 4 tests using 3 workers
+
+  ✓  3 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de asesor por API (183ms)
+  ✓  1 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de admin por API (254ms)
+  ✓  2 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de cliente por API (213ms)
+  ✘  4 [chromium] › tests\flujo3-solicitud.spec.js:48:3 › Flujo 3 · El cliente solicita una inspección › si no elige ascensor le pide elegirlo (9.7s)
+
+
+  1) [chromium] › tests\flujo3-solicitud.spec.js:48:3 › Flujo 3 · El cliente solicita una inspección › si no elige ascensor le pide elegirlo 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Nueva solicitud de inspección' }).getByText('Selecciona un ascensor')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Nueva solicitud de inspección' }).getByText('Selecciona un ascensor') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Nueva solicitud de inspección' }).getByText('Selecciona un ascensor')
+
+
+      54 |     await solicitudes.crear();
+      55 |
+    > 56 |     await expect(solicitudes.dialogo.getByText('Selecciona un ascensor')).toBeVisible();
+         |                                                                           ^
+      57 |   });
+      58 | });
+      59 |
+        at C:\src\Liftsafe--Trimestre-5\e2e\tests\flujo3-solicitud.spec.js:56:75
+
+    Error Context: test-results\flujo3-solicitud-Flujo-3-·-923ee-e-ascensor-le-pide-elegirlo-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\flujo3-solicitud.spec.js:48:3 › Flujo 3 · El cliente solicita una inspección › si no elige ascensor le pide elegirlo 
+  3 passed (17.1s)
+[M3 (flujo 3)] archivo restaurado
+=== Mutante M4 (tiempos) en LiftSafe_FrontendV2\src\pages\Users.jsx
+    antes:   onClick={handleCreate} disabled={saving}
+    despues: onClick={handleCreate}
+[WebServer] INFO:     Started server process [45472]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+Running 4 tests using 3 workers
+
+  ✓  3 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de asesor por API (297ms)
+  ✓  2 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de cliente por API (403ms)
+  ✓  1 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de admin por API (405ms)
+[WebServer] ERROR:    Exception in ASGI application
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~~^
+[WebServer]         cursor, str_statement, effective_parameters, context
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer]     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\cursors.py", line 159, in execute
+[WebServer]     result = self._query(query)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\cursors.py", line 330, in _query
+[WebServer]     conn.query(q)
+[WebServer]     ~~~~~~~~~~^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 582, in query
+[WebServer]     self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+[WebServer]                           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 847, in _read_query_result
+[WebServer]     result.read()
+[WebServer]     ~~~~~~~~~~~^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 1245, in read
+[WebServer]     first_packet = self.connection._read_packet()
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 803, in _read_packet
+[WebServer]     packet.raise_for_error()
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+[WebServer]     err.raise_mysql_exception(self._data)
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\err.py", line 154, in raise_mysql_exception
+[WebServer]     raise errorclass(errno, errval, sqlstate=sqlstate)
+[WebServer] pymysql.err.IntegrityError: (1062, "Duplicate entry 'jairo-mwvg1ihj-48148-1-cw9j3@example.com' for key 'correo'")
+[WebServer] 
+[WebServer] The above exception was the direct cause of the following exception:
+[WebServer] 
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 416, in run_asgi
+[WebServer]     result = await app(  # type: ignore[func-returns-value]
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]         self.scope, self.receive, self.send
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+[WebServer]     return await self.app(scope, receive, send)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+[WebServer]     await super().__call__(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+[WebServer]     await self.simple_response(scope, receive, send, request_headers=headers)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+[WebServer]     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\routing.py", line 676, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 2734, in app
+[WebServer]     await route.handle(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 1780, in handle
+[WebServer]     await self.original_router.handle(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 2789, in handle
+[WebServer]     await included_router._handle_selected(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 1800, in _handle_selected
+[WebServer]     await original_route.handle(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 1279, in handle
+[WebServer]     await app(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 158, in app
+[WebServer]     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 144, in app
+[WebServer]     response = await f(request)
+[WebServer]                ^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 706, in app
+[WebServer]     raw_response = await run_endpoint_function(
+[WebServer]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     ...<3 lines>...
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\routing.py", line 354, in run_endpoint_function
+[WebServer]     return await run_in_threadpool(dependant.call, **values)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+[WebServer]     return await anyio.to_thread.run_sync(func)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+[WebServer]     return await get_async_backend().run_sync_in_worker_thread(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]         func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2706, in run_sync_in_worker_thread
+[WebServer]     return await future
+[WebServer]            ^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1100, in run
+[WebServer]     result = context.run(func, *args)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\routes\usuarios.py", line 51, in crear_usuario
+[WebServer]     db.execute(
+[WebServer]     ~~~~~~~~~~^
+[WebServer]         text("""
+[WebServer]         ^^^^^^^^
+[WebServer]     ...<15 lines>...
+[WebServer]         }
+[WebServer]         ^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+[WebServer]     return self._execute_internal(
+[WebServer]            ~~~~~~~~~~~~~~~~~~~~~~^
+[WebServer]         statement,
+[WebServer]         ^^^^^^^^^^
+[WebServer]     ...<4 lines>...
+[WebServer]         _add_event=_add_event,
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2280, in _execute_internal
+[WebServer]     result = conn.execute(
+[WebServer]         statement, params or {}, execution_options=execution_options
+[WebServer]     )
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+[WebServer]     return meth(
+[WebServer]         self,
+[WebServer]         distilled_parameters,
+[WebServer]         execution_options or NO_OPTIONS,
+[WebServer]     )
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+[WebServer]     return connection._execute_clauseelement(
+[WebServer]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[WebServer]         self, distilled_params, execution_options
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+[WebServer]     ret = self._execute_context(
+[WebServer]         dialect,
+[WebServer]     ...<8 lines>...
+[WebServer]         cache_hit=cache_hit,
+[WebServer]     )
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+[WebServer]     return self._exec_single_context(
+[WebServer]            ~~~~~~~~~~~~~~~~~~~~~~~~~^
+[WebServer]         dialect, context, statement, parameters
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+[WebServer]     self._handle_dbapi_exception(
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[WebServer]         e, str_statement, effective_parameters, cursor, context
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+[WebServer]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~~^
+[WebServer]         cursor, str_statement, effective_parameters, context
+[WebServer]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]     )
+[WebServer]     ^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer]     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\cursors.py", line 159, in execute
+[WebServer]     result = self._query(query)
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\cursors.py", line 330, in _query
+[WebServer]     conn.query(q)
+[WebServer]     ~~~~~~~~~~^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 582, in query
+[WebServer]     self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+[WebServer]                           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 847, in _read_query_result
+[WebServer]     result.read()
+[WebServer]     ~~~~~~~~~~~^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 1245, in read
+[WebServer]     first_packet = self.connection._read_packet()
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\connections.py", line 803, in _read_packet
+[WebServer]     packet.raise_for_error()
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+[WebServer]     err.raise_mysql_exception(self._data)
+[WebServer]     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+[WebServer]   File "C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\pymysql\err.py", line 154, in raise_mysql_exception
+[WebServer]     raise errorclass(errno, errval, sqlstate=sqlstate)
+[WebServer] sqlalchemy.exc.IntegrityError: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'jairo-mwvg1ihj-48148-1-cw9j3@example.com' for key 'correo'")
+[WebServer] [SQL: 
+[WebServer]             INSERT INTO usuario (id_rol, nombre_completo, correo, contrasena_encriptada, 
+[WebServer]                                telefono, tipo_documento, documento_identidad, nit, razon_social, estado)
+[WebServer]             VALUES (%(id_rol)s, %(nombre)s, %(correo)s, %(contrasena)s,
+[WebServer]                     %(telefono)s, %(tipo_doc)s, %(documento)s, %(nit)s, %(razon_social)s, 'activo')
+[WebServer]         ]
+[WebServer] [parameters: {'id_rol': 6, 'nombre': 'Jairo Villamizar Duarte', 'correo': 'jairo-mwvg1ihj-48148-1-cw9j3@example.com', 'contrasena': b'AES256:?\xc2\xb6\xbdqA\xdcXW\xd5\x03\xe4=\x13D\xbf`Z\x7f\x1a2\xed;o\xad\xe3\xea\xbdA\x92\x8cX\xdbdP9RP\x9c\x8b', 'telefono': None, 'tipo_doc': 'CC', 'documento': '6097585755', 'nit': None, 'razon_social': None}]
+[WebServer] (Background on this error at: https://sqlalche.me/e/20/gkpj)
+  ✘  4 [chromium] › tests\tiempos.spec.js:56:5 › Doble envío (POST retrasado + doble clic) › asesor › flujo 2: doble clic en "Crear cliente" crea un solo cliente (7.2s)
+
+
+  1) [chromium] › tests\tiempos.spec.js:56:5 › Doble envío (POST retrasado + doble clic) › asesor › flujo 2: doble clic en "Crear cliente" crea un solo cliente 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  ["http://localhost:8001/usuarios", "http://localhost:8001/usuarios"]
+
+      65 |
+      66 |       await expect(page.getByRole('alert').filter({ hasText: 'Usuario creado exitosamente' })).toBeVisible();
+    > 67 |       expect(posts).toHaveLength(1);
+         |                     ^
+      68 |       expect(await datos.contarUsuarios(cliente.correo)).toBe(1);
+      69 |     });
+      70 |   });
+        at C:\src\Liftsafe--Trimestre-5\e2e\tests\tiempos.spec.js:67:21
+
+    Error Context: test-results\tiempos-Doble-envío-POST-r-36ecd-liente-crea-un-solo-cliente-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\tiempos.spec.js:56:5 › Doble envío (POST retrasado + doble clic) › asesor › flujo 2: doble clic en "Crear cliente" crea un solo cliente 
+  3 passed (15.1s)
+[M4 (tiempos)] archivo restaurado
+EXIT=1
