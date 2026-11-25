@@ -1,3 +1,5 @@
 node_modules
 playwright-report/
 test-results/
+# Sesiones de prueba (tokens) que genera auth.setup.js
+.auth/

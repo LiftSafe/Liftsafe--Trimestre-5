@@ -3,11 +3,16 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.34.5",
-  "engines": { "node": ">=22.0.0" },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
+    "db:up": "docker compose -f ../docker-compose.test.yml up -d --wait",
+    "db:down": "docker compose -f ../docker-compose.test.yml down",
     "test": "playwright test",
+    "test:estable": "playwright test --repeat-each=5",
     "test:ui": "playwright test --ui",
-    "codegen": "playwright codegen http://localhost:5173/login",
+    "codegen": "playwright codegen http://localhost:5174/login",
     "report": "playwright show-report"
   },
   "devDependencies": {

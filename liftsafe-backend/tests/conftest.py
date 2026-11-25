@@ -17,9 +17,9 @@ os.environ.setdefault("MAIL_FROM", "pruebas@example.com")
 
 # Seguridad: las pruebas JAMÁS apuntan a la base de datos de desarrollo.
 # Se fuerza (no se usa setdefault) para que un .env no la pise.
-# Apunta al MySQL de pruebas de docker-compose.test.yml (puerto 3307).
+# Apunta al MySQL de pruebas de docker-compose.test.yml (puerto 3308).
 os.environ["DB_HOST"] = "127.0.0.1"
-os.environ["DB_PORT"] = "3307"
+os.environ["DB_PORT"] = "3308"
 os.environ["DB_USER"] = "root"
 os.environ["DB_PASSWORD"] = "test_root"
 os.environ["DB_NAME"] = "liftsafe_test"

@@ -1,0 +1,31 @@
+# ========================================================================
+# LiftSafe — BD de PRUEBAS (semanas 6 y 7)
+# ========================================================================
+# Una MariaDB 10.4 aparte (mismo motor que XAMPP) que solo usan las pruebas.
+# - Puerto 3308: no choca con XAMPP (3306) ni con el docker-compose.yml (3307).
+# - Base liftsafe_test: esquema sin datos personales + usuarios inventados
+#   (e2e/db/01-esquema.sql y 02-semilla-e2e.sql).
+# - tmpfs: los datos viven en memoria. Cada "down" + "up" deja la base limpia,
+#   así una corrida nunca hereda datos de la anterior.
+#
+#   docker compose -f docker-compose.test.yml up -d --wait
+#   docker compose -f docker-compose.test.yml down
+# ========================================================================
+services:
+  db-test:
+    image: mariadb:10.4
+    container_name: liftsafe-mysql-test
+    environment:
+      MYSQL_ROOT_PASSWORD: test_root
+      MYSQL_DATABASE: liftsafe_test
+    ports:
+      - "3308:3306"
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./e2e/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-ptest_root"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
