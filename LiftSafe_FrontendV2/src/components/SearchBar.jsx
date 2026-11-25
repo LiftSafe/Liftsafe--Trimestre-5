@@ -8,7 +8,9 @@ export default function SearchBar({ value, onChange, placeholder = 'Buscar...', 
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      slotProps={{ htmlInput: { 'aria-label': ariaLabel }, input: {
+      // Semana 7 (accesibilidad): sin ariaLabel la caja no tenía nombre accesible
+      // (el placeholder no es una etiqueta). Ahora usa el placeholder como nombre.
+      slotProps={{ htmlInput: { 'aria-label': ariaLabel ?? placeholder }, input: {
         startAdornment: (
           <InputAdornment position="start">
             <SearchIcon />

@@ -52,6 +52,16 @@ describe('<SearchBar />', () => {
     expect(onChange).toHaveBeenCalledWith('ana')
   })
 
+  it('should give the search box an accessible name from the placeholder', () => {
+    render(<SearchBar value="" onChange={() => {}} placeholder="Buscar usuario..." />)
+    expect(screen.getByRole('textbox', { name: 'Buscar usuario...' })).toBeInTheDocument()
+  })
+
+  it('should prefer the explicit ariaLabel over the placeholder', () => {
+    render(<SearchBar value="" onChange={() => {}} placeholder="Buscar..." ariaLabel="Buscar ascensores" />)
+    expect(screen.getByRole('textbox', { name: 'Buscar ascensores' })).toBeInTheDocument()
+  })
+
   it('should use "Buscar..." as the default placeholder', () => {
     render(<SearchBar value="" onChange={() => {}} />)
     expect(screen.getByPlaceholderText('Buscar...')).toBeInTheDocument()
