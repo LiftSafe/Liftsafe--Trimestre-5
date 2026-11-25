@@ -11,6 +11,7 @@ from app.controllers.usuario_controller import get_admin_stats, get_cliente_asce
 from app.utils.auth_deps import require_admin_from_request, get_current_user, get_current_user_role_from_request, INSPECTOR_ROL_ID
 from app.controllers.gestion_usuarios_controller import exigir_gestor, exigir_rol_permitido, solo_clientes
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 
@@ -48,26 +49,33 @@ def crear_usuario(
     exigir_rol_permitido(gestor, rol.nombre_rol)
 
     # RNF-003: la contraseña se guarda cifrada con AES-256
-    db.execute(
-        text("""
-            INSERT INTO usuario (id_rol, nombre_completo, correo, contrasena_encriptada, 
-                               telefono, tipo_documento, documento_identidad, nit, razon_social, estado)
-            VALUES (:id_rol, :nombre, :correo, :contrasena,
-                    :telefono, :tipo_doc, :documento, :nit, :razon_social, 'activo')
-        """),
-        {
-            "id_rol": user_data.id_rol,
-            "nombre": user_data.nombre_completo,
-            "correo": user_data.correo,
-            "contrasena": cifrar_contrasena(user_data.contrasena),
-            "telefono": user_data.telefono,
-            "tipo_doc": user_data.tipo_documento,
-            "documento": user_data.documento_identidad,
-            "nit": user_data.nit if user_data.tipo_documento == "NIT" else None,
-            "razon_social": user_data.razon_social if user_data.tipo_documento == "NIT" else None,
-        }
-    )
-    db.commit()
+    # Semana 7: dos peticiones casi al mismo tiempo con el mismo correo pasan las
+    # dos la validación de arriba; la segunda choca con el índice único de la BD.
+    # Antes eso era un 500; ahora es el mismo 409 de un correo repetido.
+    try:
+        db.execute(
+            text("""
+                INSERT INTO usuario (id_rol, nombre_completo, correo, contrasena_encriptada, 
+                                   telefono, tipo_documento, documento_identidad, nit, razon_social, estado)
+                VALUES (:id_rol, :nombre, :correo, :contrasena,
+                        :telefono, :tipo_doc, :documento, :nit, :razon_social, 'activo')
+            """),
+            {
+                "id_rol": user_data.id_rol,
+                "nombre": user_data.nombre_completo,
+                "correo": user_data.correo,
+                "contrasena": cifrar_contrasena(user_data.contrasena),
+                "telefono": user_data.telefono,
+                "tipo_doc": user_data.tipo_documento,
+                "documento": user_data.documento_identidad,
+                "nit": user_data.nit if user_data.tipo_documento == "NIT" else None,
+                "razon_social": user_data.razon_social if user_data.tipo_documento == "NIT" else None,
+            }
+        )
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="El correo ya está registrado")
     return {"message": f"Usuario {rol.nombre_rol} creado exitosamente"}
 
 # ============================================
