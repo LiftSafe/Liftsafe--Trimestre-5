@@ -55,7 +55,7 @@ export default defineConfig({
       ],
       // Umbral = línea base de la semana 1 (redondeada hacia abajo).
       // Desde hoy solo puede subir. Si baja, "npm test" falla.
-      thresholds: { lines: 54, branches: 45, functions: 57, statements: 54 }, // semana 5: 54.12% real
+      thresholds: { lines: 75, branches: 66, functions: 75, statements: 74 }, // semana 7: 75.6% real en líneas (mínimo 75)
     },
   },
 })
