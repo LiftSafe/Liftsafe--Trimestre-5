@@ -30,8 +30,21 @@ Ejecución en la rama `test/semana-07` con la tarea "LiftSafe: S7 - todo"
 | Mutantes (M1–M4) | ✅ 4 / 4 detectados | — |
 | 4.° backend api-t6 / Postman | sin cambios: 37 / 37 · 19 / 19 aserciones | 93,96 % |
 
-> Pendiente: repetir la ejecución en la rama de integración `feat/t6-integracion`
-> (semana 6 + semana 7 + `main`) y guardar la salida en `evidencias/`.
+### Rama de integración `feat/t6-integracion` (semana 6 + semana 7 + `main`)
+
+Ejecución del 1 de diciembre de 2026, tarea "LiftSafe: S7 - todo" con la base de pruebas
+`liftsafe_test` en el MySQL de XAMPP (evidencia en [`../semana-07/evidencias/`](../semana-07/evidencias/)):
+
+| Componente | Resultado | Cobertura |
+|---|---|---|
+| Frontend React (Vitest) | ✅ **593 / 593** (53 archivos) | **75,68 %** líneas |
+| Backend FastAPI (pytest) | ✅ **419 pasan**, 54 omitidas (las de integración de la semana 6 que necesitan su MySQL en Docker) | **76,21 %** |
+| E2E (Playwright, suites de las semanas 6 y 7) | ✅ **128 / 128** con `--repeat-each=5` | — |
+
+**Hallazgo de estabilidad:** en la primera corrida con `--repeat-each=5` fallaron 2 de 128
+(las dos pruebas de `06-login-api-con-errores.spec.js` en la misma repetición: la página de
+login no cargó en 30 s con 4 navegadores en paralelo). La segunda corrida dio 128 / 128.
+Se registra como prueba inestable por ambiente (carga del equipo), no como defecto de la app.
 
 ## Linters (ítem 14)
 
