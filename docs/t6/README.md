@@ -2,6 +2,17 @@
 
 Documentación para la lista de chequeo **T6 — Cierre de Construcción del Software** (ADSO 228118).
 
+| Dato | Valor |
+|---|---|
+| Ficha / programa | ADSO 228118 · SENA CGMLTI *(confirmar número de ficha con el instructor)* |
+| Equipo | LiftSafe |
+| Integrantes | Valentina (@MendVal) · Esteban (@esteban64-64) · Felipe (@Felipemesa1) · Dayan (@mpdayan1804) · Luz (@guiofigueroa123-rgb) |
+| Stack | React 19 + Vite · FastAPI + SQLAlchemy + MySQL/MariaDB · 4.° backend Express + TypeScript + Prisma + PostgreSQL · Playwright (E2E) |
+| Repositorio | https://github.com/LiftSafe/Liftsafe--Trimestre-5 |
+
+> Las retrospectivas de [02](02-sprints-y-retrospectivas.md) son un borrador: **el equipo debe
+> revisarlas y validarlas** antes de entregar.
+
 | # | Documento | Ítems de la lista |
 |---|---|---|
 | 01 | [Visión de cierre](01-vision-de-cierre.md) | 1 |

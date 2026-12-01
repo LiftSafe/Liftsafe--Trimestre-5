@@ -16,6 +16,23 @@ paso está en [`evidencias/`](evidencias/).
 | 4.° backend · Postman | Newman | ✅ **17 peticiones, 19 / 19 aserciones** · tiempo medio 58 ms | — | `api-t6-postman.txt` |
 | Tipos (api-t6) | `tsc --noEmit` | ✅ 0 errores | — | `api-t6-typecheck.txt` |
 
+## Actualización · semana 7 (1 de diciembre de 2026)
+
+Después de la semana 7 (pruebas E2E) las cifras de la tabla de arriba quedaron superadas.
+Ejecución en la rama `test/semana-07` con la tarea "LiftSafe: S7 - todo"
+(detalle en [`../semana-07/README.md`](../semana-07/README.md)):
+
+| Componente | Resultado | Cobertura |
+|---|---|---|
+| Backend FastAPI (pytest) | ✅ **388 / 388** | **76,13 %** (umbral `fail_under = 76`) |
+| Frontend React (Vitest) | ✅ **585 / 585** | **75,6 %** líneas (umbral 75 %) |
+| E2E (Playwright, 3 flujos críticos + tiempos) | ✅ **25 / 25** · estabilidad **113 / 113** con `--repeat-each=5` | — |
+| Mutantes (M1–M4) | ✅ 4 / 4 detectados | — |
+| 4.° backend api-t6 / Postman | sin cambios: 37 / 37 · 19 / 19 aserciones | 93,96 % |
+
+> Pendiente: repetir la ejecución en la rama de integración `feat/t6-integracion`
+> (semana 6 + semana 7 + `main`) y guardar la salida en `evidencias/`.
+
 ## Linters (ítem 14)
 
 | Código | Herramienta | Errores críticos | Avisos de estilo | Evidencia |
