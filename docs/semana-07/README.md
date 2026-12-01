@@ -16,8 +16,8 @@ Reparto sugerido (5 integrantes): un flujo por persona y la cuarta y quinta pers
 
 - `e2e/playwright.config.js`: `baseURL`, reporte HTML, `trace: 'on-first-retry'`, proyecto `setup` + `chromium`.
 - **BD de pruebas, nunca la de desarrollo.** El backend E2E corre en el puerto **8001** con `DB_NAME=liftsafe_test` (el frontend E2E en el **5174**, apuntando a ese backend). La base se crea desde cero en cada corrida con `e2e/db/01-esquema.sql` (estructura sin datos personales) y `e2e/db/02-semilla-e2e.sql` (3 personas inventadas, correos `*.e2e@example.com`).
-  - Con Docker: `docker-compose.test.yml` (MariaDB 10.4, puerto 3308, datos en memoria).
-  - Sin Docker (como en el equipo de Esteban): la misma `liftsafe_test` dentro del MySQL de XAMPP. La tarea `.vscode/semana7.ps1` elige sola.
+  - Con Docker: el `docker-compose.test.yml` de la **semana 6** (MySQL 8.0, puerto 3307, datos en memoria). Después de levantarlo, `e2e/db/preparar_bd.py` carga el esquema completo y los usuarios E2E.
+  - Sin Docker: la misma `liftsafe_test` dentro del MySQL de XAMPP (3306), creada por `e2e/db/preparar_bd.py` con un usuario `liftsafe_e2e` que solo ve esa base.
   - Si el backend apuntara por error a `liftsafe_db`, `auth.setup.js` falla de una vez: los usuarios `*.e2e@example.com` solo existen en `liftsafe_test`.
 - **Sesión preparada una sola vez** (`tests/auth.setup.js`): login **por API** de admin, asesor y cliente. LiftSafe guarda la sesión en `sessionStorage` (que el `storageState` de Playwright no guarda), así que se aplica la receta "session storage" de la guía *Authentication*: se guarda el token en `.auth/<rol>.json` y `support/fixtures.js` lo inyecta con `addInitScript` antes de que cargue la app. El único flujo que pasa por el formulario de login es el 1, porque es justo lo que prueba.
 - **Datos por API con valores únicos** (`support/fixtures.js` → `datos.crearCliente()`, `datos.crearAscensorDelCliente()`), con `unico()` (hora + pid + contador + azar): dos tests en paralelo o `--repeat-each=5` nunca chocan.
@@ -89,11 +89,16 @@ Tests agregados para llegar al umbral:
 ## Cómo se corre
 
 ```powershell
-# Todo (vitest, pytest y E2E x5) — o cada tarea "LiftSafe: S7 - ..." de VS Code
-powershell -ExecutionPolicy Bypass -File .vscode\semana7.ps1 -Modo todo
+# 1) BD de pruebas — con Docker (semana 6):
+docker compose -f docker-compose.test.yml up -d --wait
+$env:E2E_DB_PORT="3307"; $env:E2E_ROOT_PASSWORD="test_root"
+liftsafe-backend\.venv\Scripts\python.exe e2e\db\preparar_bd.py
+#    — o sin Docker, en el MySQL de XAMPP (root sin clave):
+liftsafe-backend\.venv\Scripts\python.exe e2e\db\preparar_bd.py
 
-# Solo E2E, a mano
-docker compose -f docker-compose.test.yml up -d --wait   # o la base liftsafe_test en XAMPP
+# 2) Correr la suite (el backend E2E toma la conexión de E2E_DB_*)
+$env:E2E_DB_USER="liftsafe_e2e"; $env:E2E_DB_PASSWORD="e2e_clave_pruebas"   # solo en el caso XAMPP
+$env:E2E_DB_PORT="3306"                                                      # solo en el caso XAMPP
 cd e2e
 pnpm exec playwright test --repeat-each=5
 ```

@@ -3,10 +3,14 @@ import { API_PORT, API_URL, FRONT_PORT } from './support/datos.js';
 
 // Semana 7: la suite E2E corre contra su PROPIO backend (puerto 8001) y su
 // PROPIO frontend (puerto 5174), y ese backend usa la BD de PRUEBAS
-// (docker-compose.test.yml, liftsafe_test en el puerto 3308). Así nunca toca
+// (docker-compose.test.yml de la semana 6, liftsafe_test en el puerto 3307). Así nunca toca
 // la base de desarrollo, aunque tengas el proyecto normal abierto en 8000/5173.
 //
 // Antes de correr:  docker compose -f ../docker-compose.test.yml up -d --wait
+
+// Los E2E de la semana 6 (07 y 08) llaman al API con process.env.API_URL:
+// se apunta al backend E2E, no al de desarrollo.
+process.env.API_URL = API_URL;
 
 // Python del entorno virtual del backend (Windows o Linux/macOS)
 const python = process.platform === 'win32' ? '.venv\\Scripts\\python.exe' : '.venv/bin/python';
@@ -47,9 +51,9 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         DB_HOST: process.env.E2E_DB_HOST ?? '127.0.0.1',
-        // Docker de pruebas (3308) por defecto; .vscode/semana7.ps1 cambia a la
+        // Docker de pruebas (3307, el de la semana 6) por defecto; .vscode/semana7.ps1 cambia a la
         // misma base liftsafe_test dentro de XAMPP (3306) si Docker no arranca.
-        DB_PORT: process.env.E2E_DB_PORT ?? '3308',
+        DB_PORT: process.env.E2E_DB_PORT ?? '3307',
         DB_USER: process.env.E2E_DB_USER ?? 'root',
         DB_PASSWORD: process.env.E2E_DB_PASSWORD ?? 'test_root',
         DB_NAME: 'liftsafe_test', // NUNCA liftsafe_db (la de desarrollo)
