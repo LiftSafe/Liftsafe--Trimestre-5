@@ -129,7 +129,7 @@ Las variables de entorno se configuran en:
 ### Variables requeridas en Docker:
 - `DATABASE_URL`: URL de conexión a MySQL
 - `SECRET_KEY`: Clave para JWT
-- `SECRET_KEY_MYSQL`: Clave para cifrado AES
+- `SECRET_KEY_MYSQL`: Clave para cifrado AES. **No está en el repositorio**: va en `liftsafe-backend/.env` (pídela al equipo); sin ella el backend no arranca.
 - `FRONTEND_URL`: URL del frontend para CORS
 
 ## 🐛 Troubleshooting

@@ -70,8 +70,9 @@ services:
       ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 480
 
-      # Clave AES de MySQL: debe ser la misma con la que se cifró la base importada
-      SECRET_KEY_MYSQL: LiftSafeSecretKey2026!
+      # Clave AES de MySQL: NO va aquí (el repositorio es público). Se toma de
+      # liftsafe-backend/.env (env_file de arriba); pídela al equipo. Debe ser la
+      # misma con la que se cifró la base importada.
 
       # Correo ("Olvidé mi contraseña"). Valores de relleno para que el backend
       # arranque; pon los reales en liftsafe-backend/.env si lo necesitas.

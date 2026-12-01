@@ -166,7 +166,7 @@ uv run uvicorn app.main:app --reload --port 8000
 
 - El archivo `.env` es **obligatorio**: sin él el backend no arranca.
 - Con XAMPP recién instalado, deja `DB_USER=root` y `DB_PASSWORD=` (vacío), como viene en el ejemplo.
-- **No cambies `SECRET_KEY_MYSQL`**: debe ser la misma con la que se cifraron las contraseñas de `liftsafe_db.sql`.
+- **No cambies `SECRET_KEY_MYSQL`**: debe ser la misma con la que se cifraron las contraseñas de la base. La clave real y el respaldo `liftsafe_db.sql` **no están en el repositorio** (es público y tienen datos de personas): pídelos al equipo.
 - Las variables `MAIL_*` solo se usan para "Olvidé mi contraseña"; sin ellas el resto de la app funciona.
 
 La API queda en http://localhost:8000 y la documentación en http://localhost:8000/docs
