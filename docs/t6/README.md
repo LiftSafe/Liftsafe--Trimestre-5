@@ -1,10 +1,11 @@
 # Cierre de T6 · LiftSafe
 
-Documentación para la lista de chequeo **T6 — Cierre de Construcción del Software** (ADSO 228118).
+Documentación para la lista de chequeo **T6 — Cierre de Construcción del Software** (ADSO 228118 · ficha 3228973A).
 
 | Dato | Valor |
 |---|---|
-| Ficha / programa | ADSO 228118 · SENA CGMLTI *(confirmar número de ficha con el instructor)* |
+| Ficha | 3228973A |
+| Programa | ADSO 228118 · SENA CGMLTI |
 | Equipo | LiftSafe |
 | Integrantes | Valentina (@MendVal) · Esteban (@esteban64-64) · Felipe (@Felipemesa1) · Dayan (@mpdayan1804) · Luz (@guiofigueroa123-rgb) |
 | Stack | React 19 + Vite · FastAPI + SQLAlchemy + MySQL/MariaDB · 4.° backend Express + TypeScript + Prisma + PostgreSQL · Playwright (E2E) |
