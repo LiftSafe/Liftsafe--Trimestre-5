@@ -16,7 +16,8 @@ explícita sobre el **proceso de pruebas**.
 | S3 | 18–19 oct | Pruebas de pantallas (Auditoría, Inspector) y base de datos | #9, #10, #13 | 42 % · 52 % |
 | S4 | 27 oct–10 nov | Pruebas de API, hallazgos y API Express (`api-semana04`) | #14 | 54 % · 57 % |
 | S5 | 10 nov | Dobles de prueba y API con PostgreSQL + Prisma (`api-semana05`) | #15, #16, #17 | 54 % · 65 % |
-| S6 | 11–18 nov | Cierre: 4.° backend, defectos, documentación y Docker | (este PR) | ver [07](07-reporte-de-ejecucion.md) |
+| S6 | 11–18 nov | Cierre: 4.° backend, defectos, documentación y Docker | #26 | ver [07](07-reporte-de-ejecucion.md) |
+| S7 | hasta 24 nov | E2E de flujos críticos, tiempos, mutantes y cobertura | #26 | ver [semana-07](../semana-07/) |
 
 ---
 
@@ -55,6 +56,13 @@ explícita sobre el **proceso de pruebas**.
 - **Mal:** el MySQL de XAMPP se dañó (DEF-06) y nos dejó sin backend unas horas; descubrimos datos reales y la clave AES en el repositorio público (DT-01).
 - **Cambiamos:** la base en Docker como ambiente estándar; cada defecto se registra como issue antes de corregirlo.
 - **Reflexión de pruebas:** varios defectos (DEF-01, DEF-02) los encontraron usuarios en la demo, no las pruebas. Faltaban pruebas de "uso real" (nombres absurdos, errores del servidor vistos desde el navegador). Ahora cada defecto deja una prueba de regresión que falla si vuelve.
+
+## Sprint 7 — E2E de flujos críticos
+<!-- Pendiente: completar en equipo -->
+- **Bien:** _(pendiente)_
+- **Mal:** _(pendiente)_
+- **Cambiamos:** _(pendiente)_
+- **Reflexión de pruebas:** _(pendiente)_
 
 ---
 *Las retrospectivas se escribieron a partir del historial; cada integrante puede completar su punto de vista en el PR.*
