@@ -42,7 +42,7 @@ const ascensoresConSede = [
 ]
 const solicitud = (cambios = {}) => ({
   id_solicitud: 10, id_ascensor: 3, tipo_servicio: 'Inspección Periódica', prioridad: 'Alta',
-  fecha_solicitud: '2026-11-20', fecha_deseada: '2026-12-01', estado: 'Pendiente', observaciones: 'Ruido en cabina',
+  fecha_solicitud: '2026-11-20', fecha_deseada: '2099-12-01', estado: 'Pendiente', observaciones: 'Ruido en cabina',
   ascensor: { codigo_interno: 'ASC-003', marca: 'Orona', modelo: '3G', direccion_completa: 'Calle 45', ciudad: 'Bogotá' },
   cliente: { nombre_completo: 'Lucía Fernández', telefono: '3105550103', correo: 'lucia@example.com' },
   ...cambios,
