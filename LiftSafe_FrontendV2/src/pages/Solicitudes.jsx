@@ -49,6 +49,7 @@ import { claveSucursal, edificiosDelCliente, etiquetaEdificio, tieneEdificios } 
 import { clienteService } from '../services/clienteService';
 import { useLocation } from 'react-router-dom';
 import { leerEstados, filtrarPorEstado } from '../utils/filtroEstado';
+import { hoyLocal } from '../utils/fechas';
 
 const TIPOS_SERVICIO = [
   'Inspección Periódica',
@@ -244,7 +245,7 @@ export default function Solicitudes() {
       setAssignError('Completa todos los campos');
       return;
     }
-    const hoyStr = new Date().toISOString().slice(0, 10);
+    const hoyStr = hoyLocal();
     if (assignForm.fecha_programada < hoyStr) {
       setAssignError('No se puede agendar en una fecha anterior a hoy');
       return;
@@ -326,7 +327,7 @@ export default function Solicitudes() {
     // FIX: el campo de "Fecha deseada" no tenia limite -> se podia crear una
     // solicitud pidiendo una inspeccion en una fecha que ya paso.
     if (formData.fecha_deseada) {
-      const hoyStr = new Date().toISOString().slice(0, 10);
+      const hoyStr = hoyLocal();
       if (formData.fecha_deseada < hoyStr) {
         errors.fecha_deseada = 'No se puede seleccionar una fecha anterior a hoy';
       }
@@ -745,7 +746,7 @@ export default function Solicitudes() {
               fullWidth
               slotProps={{
                 inputLabel: { shrink: true },
-                htmlInput: { min: new Date().toISOString().slice(0, 10) },
+                htmlInput: { min: hoyLocal() },
               }}
               error={!!formErrors.fecha_deseada}
               helperText={formErrors.fecha_deseada}
@@ -837,7 +838,7 @@ export default function Solicitudes() {
               fullWidth
               slotProps={{
                 inputLabel: { shrink: true },
-                htmlInput: { min: new Date().toISOString().slice(0, 10) },
+                htmlInput: { min: hoyLocal() },
               }}
             />
 

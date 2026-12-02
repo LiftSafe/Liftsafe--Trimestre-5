@@ -1,0 +1,652 @@
+﻿=== frontend-vitest.txt  2026-12-01 13:48:38 ===
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.4 [39m[90mC:/src/Liftsafe--Trimestre-5/LiftSafe_FrontendV2[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m src/pages/Reports.test.jsx [2m([22m[2m18 tests[22m[2m)[22m[33m 25171[2mms[22m[39m
+   [32m✓[39m <Reports /> listado y filtros [2m(5)[22m
+     [33m[2m✓[22m[39m should list the recent documents and the summary cards[33m 1457[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter by each card and remove the filter clicking it again[33m 2002[2mms[22m[39m
+   [32m✓[39m <Reports /> ver el PDF [2m(3)[22m
+     [33m[2m✓[22m[39m should open the approved PDF in a new tab[33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m should warn when the report is waiting for approval[33m 1138[2mms[22m[39m
+     [33m[2m✓[22m[39m should warn when there is no PDF yet and when the API fails[33m 2032[2mms[22m[39m
+   [32m✓[39m <Reports /> enviar informe [2m(4)[22m
+     [33m[2m✓[22m[39m should send an approved report and reload[33m 1065[2mms[22m[39m
+     [33m[2m✓[22m[39m should not send a report that is not approved[33m 970[2mms[22m[39m
+     [33m[2m✓[22m[39m should generate the report when it does not exist (404) before sending[33m 1103[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when sending fails[33m 1190[2mms[22m[39m
+   [32m✓[39m <Reports /> aprobar y rechazar [2m(6)[22m
+     [33m[2m✓[22m[39m should approve a generated report with the technical concept[33m 3397[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when approving fails[33m 1680[2mms[22m[39m
+     [33m[2m✓[22m[39m should only review reports in state Generado[33m 1943[2mms[22m[39m
+     [33m[2m✓[22m[39m should reject a report only with a reason[33m 2838[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when rejecting fails or there is no report[33m 2453[2mms[22m[39m
+     [33m[2m✓[22m[39m should cancel the approval prompt[33m 987[2mms[22m[39m
+ [32m✓[39m src/pages/Users.test.jsx [2m([22m[2m10 tests[22m[2m)[22m[33m 26214[2mms[22m[39m
+   [32m✓[39m <UsersPage /> listado [2m(3)[22m
+     [33m[2m✓[22m[39m should list the users returned by the API[33m 763[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error alert when the API fails[33m 524[2mms[22m[39m
+   [32m✓[39m <UsersPage /> crear usuario: validaciones [2m(2)[22m
+     [33m[2m✓[22m[39m should ask for the required fields when the form is empty[33m 1783[2mms[22m[39m
+     [33m[2m✓[22m[39m should warn when the passwords do not match[33m 8356[2mms[22m[39m
+   [32m✓[39m <UsersPage /> crear usuario [2m(1)[22m
+     [33m[2m✓[22m[39m should create the user, confirm it and reload the list[33m 9118[2mms[22m[39m
+   [32m✓[39m <UsersPage /> editar usuario [2m(2)[22m
+     [33m[2m✓[22m[39m should prefill the form and save the changes[33m 2724[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when the update fails[33m 1000[2mms[22m[39m
+   [32m✓[39m <UsersPage /> eliminar usuario [2m(2)[22m
+     [33m[2m✓[22m[39m should delete the user after confirming[33m 878[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when the deletion fails[33m 926[2mms[22m[39m
+ [32m✓[39m src/pages/Elevators.test.jsx [2m([22m[2m13 tests[22m[2m)[22m[33m 22463[2mms[22m[39m
+   [32m✓[39m <Elevators /> listado [2m(4)[22m
+     [33m[2m✓[22m[39m should list the elevators with capacity, location and sede[33m 934[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter by the building that comes in the URL and clear the filter[33m 604[2mms[22m[39m
+   [32m✓[39m <Elevators /> registrar [2m(4)[22m
+     [33m[2m✓[22m[39m should ask for the sede when the client has two or more and fill address and city from it[33m 3837[2mms[22m[39m
+     [33m[2m✓[22m[39m should create the elevator with numeric fields and reload the list[33m 5741[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the API error and keep the form open[33m 1917[2mms[22m[39m
+     [33m[2m✓[22m[39m should close the form with Cancelar[33m 1803[2mms[22m[39m
+   [32m✓[39m <Elevators /> editar y eliminar [2m(5)[22m
+     [33m[2m✓[22m[39m should edit the elevator sending only the editable fields[33m 1940[2mms[22m[39m
+     [33m[2m✓[22m[39m should edit an elevator with empty optional fields[33m 1995[2mms[22m[39m
+     [33m[2m✓[22m[39m should delete the elevator after confirming[33m 1156[2mms[22m[39m
+     [33m[2m✓[22m[39m should close the confirmation even if deleting fails[33m 1127[2mms[22m[39m
+     [33m[2m✓[22m[39m should close the confirmation with Cancelar without deleting[33m 1088[2mms[22m[39m
+ [32m✓[39m src/pages/authPages.test.jsx [2m([22m[2m30 tests[22m[2m)[22m[33m 17936[2mms[22m[39m
+   [32m✓[39m <Login /> [2m(7)[22m
+     [33m[2m✓[22m[39m should send the typed credentials and go to the dashboard[33m 922[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the login error and stay on the page ({"success":false,"message":"Usuario inactivo"})[33m 348[2mms[22m[39m
+   [32m✓[39m <Register /> [2m(7)[22m
+     [33m[2m✓[22m[39m should ask for the required fields[33m 536[2mms[22m[39m
+     [33m[2m✓[22m[39m should reject abc / abc before calling the backend[33m 1174[2mms[22m[39m
+     [33m[2m✓[22m[39m should reject Abcdefg1 / Abcdefg2 before calling the backend[33m 1120[2mms[22m[39m
+     [33m[2m✓[22m[39m should register with the full name and go to the dashboard[33m 1008[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the backend error ({"success":false,"message":"Correo ya registrado"})[33m 1148[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the backend error ({"success":false})[33m 1139[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask for the NIT and the business name when the document type is NIT[33m 1570[2mms[22m[39m
+   [32m✓[39m <ForgotPassword /> [2m(10)[22m
+     [33m[2m✓[22m[39m should request the code and move to the second step[33m 309[2mms[22m[39m
+     [32m✓[39m second step [2m(6)[22m
+       [33m[2m✓[22m[39m should keep only digits in the code[33m 363[2mms[22m[39m
+       [33m[2m✓[22m[39m should reject abc / abc without calling the backend[33m 531[2mms[22m[39m
+       [33m[2m✓[22m[39m should reject Abcdefg1 / Abcdefg2 without calling the backend[33m 502[2mms[22m[39m
+       [33m[2m✓[22m[39m should change the password with the code and then go to login[33m 2661[2mms[22m[39m
+       [33m[2m✓[22m[39m should show the error when the code is rejected[33m 593[2mms[22m[39m
+   [32m✓[39m <ResetPassword /> [2m(6)[22m
+     [33m[2m✓[22m[39m should reject a link without token[33m 333[2mms[22m[39m
+     [33m[2m✓[22m[39m should reject abc / abc[33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m should send the token from the link and the new password[33m 309[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error from the backend (Error: Token vencido)[33m 399[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error from the backend (Error)[33m 339[2mms[22m[39m
+ [32m✓[39m src/pages/dashboards.test.jsx [2m([22m[2m26 tests[22m[2m)[22m[33m 22301[2mms[22m[39m
+   [32m✓[39m <AsesorDashboard /> [2m(2)[22m
+     [33m[2m✓[22m[39m should summarize the portfolio of clients, elevators and pending inspections[33m 1090[2mms[22m[39m
+   [32m✓[39m <ClientDashboard /> [2m(2)[22m
+     [33m[2m✓[22m[39m should list the elevators and inspections of the client[33m 330[2mms[22m[39m
+   [32m✓[39m <InspectorDashboard /> [2m(2)[22m
+     [33m[2m✓[22m[39m should split the assigned inspections by state[33m 330[2mms[22m[39m
+   [32m✓[39m <DirectorTecnicoDashboard /> [2m(3)[22m
+     [33m[2m✓[22m[39m should list the reports to approve and the ones with observations[33m 404[2mms[22m[39m
+   [32m✓[39m <AdminDashboard /> [2m(10)[22m
+     [33m[2m✓[22m[39m should show the system statistics in its cards[33m 1596[2mms[22m[39m
+     [33m[2m✓[22m[39m should list the recent users and inspections[33m 892[2mms[22m[39m
+     [33m[2m✓[22m[39m should use the default status series when the API sends no chart data[33m 1004[2mms[22m[39m
+     [33m[2m✓[22m[39m should use the status series sent by the API[33m 935[2mms[22m[39m
+     [33m[2m✓[22m[39m should show only the active assignments with the inspector and elevator names[33m 1024[2mms[22m[39m
+     [33m[2m✓[22m[39m should tell the user when there are no active assignments[33m 836[2mms[22m[39m
+     [33m[2m✓[22m[39m should end an assignment and confirm it[33m 1637[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when ending an assignment fails[33m 1581[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask for an inspector and an elevator before assigning[33m 1651[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when the assignment lists cannot be loaded[33m 848[2mms[22m[39m
+   [32m✓[39m <CoordinadorDashboard /> [2m(7)[22m
+     [33m[2m✓[22m[39m should list the pending requests with their priority and the reports to review[33m 414[2mms[22m[39m
+     [33m[2m✓[22m[39m should list the pending inspections when there are no pending requests[33m 331[2mms[22m[39m
+     [33m[2m✓[22m[39m should open and close the assignment form[33m 1685[2mms[22m[39m
+     [33m[2m✓[22m[39m should not schedule an inspection in the past[33m 1461[2mms[22m[39m
+     [33m[2m✓[22m[39m should schedule the inspection, reload the requests and confirm it[33m 1659[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when the assignment fails[33m 1425[2mms[22m[39m
+ [32m✓[39m src/layouts/DashboardLayout.test.jsx [2m([22m[2m14 tests[22m[2m)[22m[33m 13862[2mms[22m[39m
+   [32m✓[39m <DashboardLayout /> [2m(14)[22m
+     [33m[2m✓[22m[39m should render the page inside the layout and show the user role[33m 2032[2mms[22m[39m
+     [33m[2m✓[22m[39m should show only the screens allowed for Coordinador[33m 1152[2mms[22m[39m
+     [33m[2m✓[22m[39m should show only the screens allowed for Administrador[33m 968[2mms[22m[39m
+     [33m[2m✓[22m[39m should show only the screens allowed for Cliente[33m 658[2mms[22m[39m
+     [33m[2m✓[22m[39m should count only unread notifications in the bell[33m 411[2mms[22m[39m
+     [33m[2m✓[22m[39m should tell the user when there are no notifications[33m 1132[2mms[22m[39m
+     [33m[2m✓[22m[39m should mark a notification as read and go to its section when clicked[33m 1884[2mms[22m[39m
+     [33m[2m✓[22m[39m should not call the API again for a notification that is already read[33m 1210[2mms[22m[39m
+     [33m[2m✓[22m[39m should mark all notifications as read[33m 1181[2mms[22m[39m
+     [33m[2m✓[22m[39m should warn with a message when a new notification arrives while the session is open[33m 637[2mms[22m[39m
+     [33m[2m✓[22m[39m should summarise several new notifications in one message[33m 475[2mms[22m[39m
+     [33m[2m✓[22m[39m should log out from the side menu[33m 1016[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the name and role in the avatar menu[33m 830[2mms[22m[39m
+[90mstderr[2m | src/pages/ChecklistNorma.test.jsx[2m > [22m[2mChecklistNorma (RNF-011)[2m > [22m[2mshould propose the next code when adding an item and save it
+[22m[39mAn update to ChecklistNorma inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ChecklistNorma inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/ChecklistNorma.test.jsx[2m > [22m[2mChecklistNorma (RNF-011)[2m > [22m[2mshould propose the next code when adding an item and save it
+[22m[39mAn update to ItemDialog inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/ChecklistNorma.test.jsx[2m > [22m[2mChecklistNorma (RNF-011)[2m > [22m[2mshould propose the next code when adding an item and save it
+[22m[39mAn update to ChecklistNorma inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ChecklistNorma inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/ChecklistNorma.test.jsx[2m > [22m[2mChecklistNorma (RNF-011)[2m > [22m[2mshould propose the next code when adding an item and save it
+[22m[39mAn update to ChecklistNorma inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/ChecklistNorma.test.jsx[2m > [22m[2mChecklistNorma (RNF-011)[2m > [22m[2mshould deactivate an item with its switch
+[22m[39mAn update to ChecklistNorma inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ [32m✓[39m src/pages/ChecklistNorma.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 11519[2mms[22m[39m
+   [32m✓[39m ChecklistNorma (RNF-011) [2m(6)[22m
+     [33m[2m✓[22m[39m should show only active groups and items with the totals[33m 2339[2mms[22m[39m
+     [33m[2m✓[22m[39m should propose the next code when adding an item and save it[33m 3666[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the server error inside the form[33m 2214[2mms[22m[39m
+     [33m[2m✓[22m[39m should deactivate an item with its switch[33m 402[2mms[22m[39m
+     [33m[2m✓[22m[39m should reject a group name shorter than 3 characters (DEF-02)[33m 1425[2mms[22m[39m
+     [33m[2m✓[22m[39m should show only the selected group when adding an item[33m 1456[2mms[22m[39m
+ [32m✓[39m src/pages/paginasSimples.test.jsx [2m([22m[2m28 tests[22m[2m)[22m[33m 10957[2mms[22m[39m
+   [32m✓[39m <Settings /> [2m(6)[22m
+     [33m[2m✓[22m[39m should show the data of the logged user[33m 1066[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the notification preferences only to roles that can manage them[33m 681[2mms[22m[39m
+     [33m[2m✓[22m[39m should hide the reports switch from clients[33m 484[2mms[22m[39m
+     [33m[2m✓[22m[39m should confirm that the changes were saved[33m 779[2mms[22m[39m
+   [32m✓[39m <Landing /> [2m(2)[22m
+     [33m[2m✓[22m[39m should present the system and its four modules[33m 460[2mms[22m[39m
+     [33m[2m✓[22m[39m should offer the login and the registration[33m 585[2mms[22m[39m
+   [32m✓[39m <Auditoria /> [2m(5)[22m
+     [33m[2m✓[22m[39m should list the events with the affected record and "Sistema" when there is no user[33m 538[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter the events with the search box[33m 1047[2mms[22m[39m
+   [32m✓[39m <Encuestas /> [2m(6)[22m
+     [33m[2m✓[22m[39m should separate the pending surveys from the answered ones[33m 693[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask for a rating before sending[33m 631[2mms[22m[39m
+     [33m[2m✓[22m[39m should send the rating and the comment, and thank the user[33m 1397[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when the survey cannot be sent[33m 1017[2mms[22m[39m
+ [32m✓[39m src/pages/Buildings.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 8249[2mms[22m[39m
+   [32m✓[39m <Buildings /> [2m(8)[22m
+     [33m[2m✓[22m[39m should show one card per building with its data and fallbacks[33m 1784[2mms[22m[39m
+     [33m[2m✓[22m[39m should hide "Agregar edificio" without permission[33m 381[2mms[22m[39m
+     [33m[2m✓[22m[39m should open the detail with all the building data and close it[33m 2237[2mms[22m[39m
+     [33m[2m✓[22m[39m should show dashes in the detail of a building without data[33m 885[2mms[22m[39m
+     [33m[2m✓[22m[39m should go to the elevators of the building[33m 1257[2mms[22m[39m
+     [33m[2m✓[22m[39m should go to the inspections of the building[33m 1183[2mms[22m[39m
+ [32m✓[39m src/components/SedesClienteDialog.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 7571[2mms[22m[39m
+   [32m✓[39m SedesClienteDialog [2m(8)[22m
+     [33m[2m✓[22m[39m should list the client sedes with their elevator count[33m 1815[2mms[22m[39m
+     [33m[2m✓[22m[39m should show an empty message when the client has no sedes[33m 401[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask for a name before adding a sede[33m 941[2mms[22m[39m
+     [33m[2m✓[22m[39m should add a sede and reload the list[33m 1165[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the backend message when a sede cannot be deleted[33m 502[2mms[22m[39m
+     [33m[2m✓[22m[39m should rename a sede[33m 951[2mms[22m[39m
+     [33m[2m✓[22m[39m should not save an empty name when renaming[33m 929[2mms[22m[39m
+     [33m[2m✓[22m[39m should talk about buildings and show their elevators for the advisor[33m 850[2mms[22m[39m
+ [32m✓[39m src/services/contratoReal.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+[90mstderr[2m | src/pages/Auditoria.test.jsx[2m > [22m[2mAuditoria[2m > [22m[2mbloquea la página a quien no es Administrador
+[22m[39mAn update to Auditoria inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Auditoria inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ [32m✓[39m src/pages/Auditoria.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 6295[2mms[22m[39m
+   [32m✓[39m Auditoria [2m(6)[22m
+     [33m[2m✓[22m[39m muestra los registros de auditoría que devuelve la API[33m 1978[2mms[22m[39m
+     [33m[2m✓[22m[39m muestra el error cuando la API falla[33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m filtra la tabla al escribir en el buscador[33m 1319[2mms[22m[39m
+     [33m[2m✓[22m[39m pide a la API solo los registros de la tabla elegida en el filtro[33m 2339[2mms[22m[39m
+ [32m✓[39m src/pages/Encuestas.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 7099[2mms[22m[39m
+   [32m✓[39m <Encuestas /> [2m(6)[22m
+     [33m[2m✓[22m[39m should tell the client when there are no surveys yet[33m 565[2mms[22m[39m
+     [33m[2m✓[22m[39m should separate the pending surveys from the answered ones[33m 1212[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask for a rating before sending and not call the backend[33m 944[2mms[22m[39m
+     [33m[2m✓[22m[39m should send the rating and the comment and reload the list[33m 3122[2mms[22m[39m
+     [33m[2m✓[22m[39m should send a null comment when the client writes none and show the backend error[33m 984[2mms[22m[39m
+[90mstderr[2m | src/components/ChecklistInspeccion.test.jsx[2m > [22m[2mChecklistInspeccion[2m > [22m[2mshould upload the chosen file for that item
+[22m[39mAn update to FotosItem inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/components/ChecklistInspeccion.test.jsx[2m > [22m[2mChecklistInspeccion[2m > [22m[2mshould let the inspector remove a photo
+[22m[39mAn empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/components/ChecklistInspeccion.test.jsx[2m > [22m[2mChecklistInspeccion[2m > [22m[2mshould only show existing photos (no button) to other roles
+[22m[39mAn empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/components/ChecklistInspeccion.test.jsx[2m > [22m[2mChecklistInspeccion[2m > [22m[2mshould warn that a not compliant item needs a photo until it has one
+[22m[39mAn empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/components/ChecklistInspeccion.test.jsx[2m > [22m[2mChecklistInspeccion[2m > [22m[2mshould add an observation to a graded item
+[22m[39mAn update to ObservacionItem inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ObservacionItem inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ [32m✓[39m src/components/ChecklistInspeccion.test.jsx [2m([22m[2m18 tests[22m[2m)[22m[33m 8563[2mms[22m[39m
+   [32m✓[39m ChecklistInspeccion [2m(18)[22m
+     [33m[2m✓[22m[39m should show the progress and number the items across categories[33m 1754[2mms[22m[39m
+     [33m[2m✓[22m[39m should grade an item when an option is clicked[33m 635[2mms[22m[39m
+     [33m[2m✓[22m[39m should remove the grade when the selected option is clicked again[33m 351[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter pending and not compliant items[33m 581[2mms[22m[39m
+     [33m[2m✓[22m[39m should show a Foto button per item with its photo count for inspectors[33m 311[2mms[22m[39m
+     [33m[2m✓[22m[39m should let the inspector remove a photo[33m 389[2mms[22m[39m
+     [33m[2m✓[22m[39m should warn that a not compliant item needs a photo until it has one[33m 462[2mms[22m[39m
+     [33m[2m✓[22m[39m should show one group per page and move between them[33m 1149[2mms[22m[39m
+     [33m[2m✓[22m[39m should go back to the first page when the filter changes[33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m should add an observation to a graded item[33m 1051[2mms[22m[39m
+ [32m✓[39m src/components/AscensoresEdificio.test.jsx [2m([22m[2m5 tests[22m[2m)[22m[33m 6211[2mms[22m[39m
+   [32m✓[39m AscensoresEdificio [2m(5)[22m
+     [33m[2m✓[22m[39m should register an elevator in the building[33m 3013[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the server error[33m 1722[2mms[22m[39m
+     [33m[2m✓[22m[39m should edit an elevator from its row, code included[33m 943[2mms[22m[39m
+     [33m[2m✓[22m[39m should keep a type that is not in the list when editing[33m 460[2mms[22m[39m
+ [32m✓[39m src/pages/Auditoria.semana5.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 4788[2mms[22m[39m
+   [32m✓[39m <Auditoria /> [2m(7)[22m
+     [33m[2m✓[22m[39m should deny access to anyone who is not an administrator[33m 407[2mms[22m[39m
+     [33m[2m✓[22m[39m should list the audit records with user, operation and affected row[33m 775[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter by table through the backend[33m 2242[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter the loaded records with the search box[33m 734[2mms[22m[39m
+[90mstderr[2m | src/pages/Productividad.test.jsx[2m > [22m[2mProductividad (RF-024)[2m > [22m[2mshould show the summary and a row per inspector
+[22m[39mReact does not recognize the `InputLabelProps` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `inputlabelprops` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/Productividad.test.jsx[2m > [22m[2mProductividad (RF-024)[2m > [22m[2mshould ask again when the dates change
+[22m[39mAn update to Productividad inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Productividad inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/Productividad.test.jsx[2m > [22m[2mProductividad (RF-024)[2m > [22m[2mshould ask again when the dates change
+[22m[39mAn update to Productividad inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/pages/Productividad.test.jsx[2m > [22m[2mProductividad (RF-024)[2m > [22m[2mshould download the Excel made by the server
+[22m[39mAn update to Productividad inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ [32m✓[39m src/pages/Productividad.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 3816[2mms[22m[39m
+   [32m✓[39m Productividad (RF-024) [2m(4)[22m
+     [33m[2m✓[22m[39m should show the summary and a row per inspector[33m 2195[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask again when the dates change[33m 434[2mms[22m[39m
+     [33m[2m✓[22m[39m should download the Excel made by the server[33m 969[2mms[22m[39m
+ [32m✓[39m src/pages/dashboards/InspectorDashboard.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 3650[2mms[22m[39m
+   [32m✓[39m <InspectorDashboard /> [2m(7)[22m
+     [33m[2m✓[22m[39m should greet the inspector by role and first name in the welcome banner[33m 1807[2mms[22m[39m
+     [33m[2m✓[22m[39m should hide the chart while loading and show it when the data arrives[33m 361[2mms[22m[39m
+     [33m[2m✓[22m[39m should open the inspections list when the user clicks a summary card[33m 495[2mms[22m[39m
+ [32m✓[39m src/components/componentesComunes.test.jsx [2m([22m[2m17 tests[22m[2m)[22m[33m 4713[2mms[22m[39m
+   [32m✓[39m <ListPagination /> [2m(4)[22m
+     [33m[2m✓[22m[39m should show the range in Spanish and move to the next page[33m 727[2mms[22m[39m
+   [32m✓[39m <PromptDialog /> [2m(3)[22m
+     [33m[2m✓[22m[39m should send the typed text when confirming[33m 1096[2mms[22m[39m
+     [33m[2m✓[22m[39m should not confirm an empty text when it is required[33m 737[2mms[22m[39m
+     [33m[2m✓[22m[39m should start empty every time it opens and close with Cancelar[33m 841[2mms[22m[39m
+ [32m✓[39m src/pages/Solicitudes.test.jsx [2m([22m[2m18 tests[22m[2m)[22m[33m 49888[2mms[22m[39m
+   [32m✓[39m <Solicitudes /> listado [2m(4)[22m
+     [33m[2m✓[22m[39m should show the counters and the table[33m 1546[2mms[22m[39m
+     [33m[2m✓[22m[39m should filter by the cards and clear the filter chip[33m 2137[2mms[22m[39m
+   [32m✓[39m <Solicitudes /> el cliente crea y edita [2m(7)[22m
+     [33m[2m✓[22m[39m should create a request with the chosen elevator and reload[33m 6525[2mms[22m[39m
+     [33m[2m✓[22m[39m should validate the elevator and a past date before sending[33m 2276[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the API error inside the form[33m 3423[2mms[22m[39m
+     [33m[2m✓[22m[39m should ask first for the building when the client has buildings[33m 6467[2mms[22m[39m
+     [33m[2m✓[22m[39m should edit a pending request and send the changes[33m 3182[2mms[22m[39m
+     [33m[2m✓[22m[39m should close the form with Cancelar[33m 2143[2mms[22m[39m
+   [32m✓[39m <Solicitudes /> cancelar y eliminar [2m(3)[22m
+     [33m[2m✓[22m[39m should cancel a pending request after confirming[33m 1716[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the error when cancelling fails[33m 2040[2mms[22m[39m
+     [33m[2m✓[22m[39m should let the admin delete a request (and show the error if it fails)[33m 3165[2mms[22m[39m
+   [32m✓[39m <Solicitudes /> el coordinador asigna inspector [2m(4)[22m
+     [33m[2m✓[22m[39m should show the request data and assign an available inspector[33m 4670[2mms[22m[39m
+     [33m[2m✓[22m[39m should not schedule in the past and should show the API error[33m 6642[2mms[22m[39m
+     [33m[2m✓[22m[39m should say when there are no inspectors available[33m 1423[2mms[22m[39m
+     [33m[2m✓[22m[39m should open the cancel-visit dialog for a scheduled request and reload after cancelling[33m 1774[2mms[22m[39m
+ [32m✓[39m src/components/componentesSimples.test.jsx [2m([22m[2m12 tests[22m[2m)[22m[33m 3231[2mms[22m[39m
+   [32m✓[39m <StatCard /> [2m(4)[22m
+     [33m[2m✓[22m[39m should show the title, the value and the subtitle[33m 539[2mms[22m[39m
+     [33m[2m✓[22m[39m should go to the given route when the card is clicked[33m 554[2mms[22m[39m
+   [32m✓[39m <SearchBar /> [2m(2)[22m
+     [33m[2m✓[22m[39m should report what the user types[33m 392[2mms[22m[39m
+   [32m✓[39m <ConfirmDialog /> [2m(3)[22m
+     [33m[2m✓[22m[39m should confirm or cancel with the default texts[33m 849[2mms[22m[39m
+[90mstderr[2m | src/components/CancelarVisitaDialog.test.jsx[2m > [22m[2mCancelarVisitaDialog[2m > [22m[2mshould send the reason and whether the request is cancelled too
+[22m[39mAn update to Transition inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/components/CancelarVisitaDialog.test.jsx[2m > [22m[2mCancelarVisitaDialog[2m > [22m[2mshould send the reason and whether the request is cancelled too
+[22m[39mAn update to Transition inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ [32m✓[39m src/components/CancelarVisitaDialog.test.jsx [2m([22m[2m3 tests[22m[2m)[22m[33m 4006[2mms[22m[39m
+   [32m✓[39m CancelarVisitaDialog [2m(3)[22m
+     [33m[2m✓[22m[39m should ask for the reason before cancelling[33m 1764[2mms[22m[39m
+     [33m[2m✓[22m[39m should send the reason and whether the request is cancelled too[33m 1247[2mms[22m[39m
+     [33m[2m✓[22m[39m should show the server error[33m 985[2mms[22m[39m
+[90mstderr[2m | src/components/componentesDashboard.test.jsx[2m > [22m[2mgráficas del dashboard (recharts)[2m > [22m[2mshould show the center label of the donut chart
+[22m[39mThe width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+System.Management.Automation.RemoteException
+[90mstderr[2m | src/components/componentesDashboard.test.jsx[2m > [22m[2mgráficas del dashboard (recharts)[2m > [22m[2mshould not draw the center label of the donut chart when none is given
+[22m[39mThe width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+System.Management.Automation.RemoteException
+ [32m✓[39m src/components/componentesDashboard.test.jsx [2m([22m[2m28 tests[22m[2m)[22m[33m 2972[2mms[22m[39m
+   [32m✓[39m <PageHeader /> [2m(2)[22m
+     [33m[2m✓[22m[39m should show the title and the subtitle[33m 557[2mms[22m[39m
+   [32m✓[39m <ConfirmDialog /> [2m(3)[22m
+     [33m[2m✓[22m[39m should call onConfirm and onClose from its two buttons[33m 426[2mms[22m[39m
+ [32m✓[39m src/hooks/useDashboardData.test.jsx [2m([22m[2m14 tests[22m[2m)[22m[33m 1037[2mms[22m[39m
+ [32m✓[39m src/components/PasswordRequirements.test.jsx [2m([22m[2m3 tests[22m[2m)[22m[33m 1111[2mms[22m[39m
+   [32m✓[39m <PasswordRequirements /> [2m(3)[22m
+     [33m[2m✓[22m[39m muestra las 5 reglas de contraseña[33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m marca en verde las reglas que sí se cumplen[33m 388[2mms[22m[39m
+ [32m✓[39m src/context/AuthContext.test.jsx [2m([22m[2m17 tests[22m[2m)[22m[33m 473[2mms[22m[39m
+ [32m✓[39m src/pages/MisEdificios.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[33m 888[2mms[22m[39m
+   [32m✓[39m MisEdificios [2m(2)[22m
+     [33m[2m✓[22m[39m should list the client buildings with their elevators, read only[33m 778[2mms[22m[39m
+ [32m✓[39m src/services/apiClient.msw.test.js [2m([22m[2m6 tests[22m[2m)[22m[33m 370[2mms[22m[39m
+ [32m✓[39m src/hooks/usePaginatedSearch.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m src/App.test.jsx [2m([22m[2m7 tests[22m[2m)[22m[33m 2357[2mms[22m[39m
+   [32m✓[39m <App /> (rutas) [2m(7)[22m
+     [33m[2m✓[22m[39m should send a visitor without session from the dashboard to the login[33m 946[2mms[22m[39m
+     [33m[2m✓[22m[39m should open the public page /register[33m 673[2mms[22m[39m
+     [33m[2m✓[22m[39m should open the public page /forgot-password[33m 402[2mms[22m[39m
+ [32m✓[39m src/services/serviciosRestantes.test.js [2m([22m[2m46 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/utils/filtrosInspecciones.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/utils/sucursales.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/services/dashboardService.test.js [2m([22m[2m30 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/services/serviciosDelegados.test.js [2m([22m[2m27 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m src/services/apiClient.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/services/authService.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/config/roles.test.js [2m([22m[2m25 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/services/solicitudService.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/utils/edificios.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/utils/filtroEstado.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/utils/filtroProductividad.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/utils/checklist.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/utils/checklistNorma.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/config/api.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/utils/passwordValidation.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/utils/statusHelpers.test.js [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/utils/encoding.test.js [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/utils/correo.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/utils/fechas.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/utils/tokenStorage.test.js [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/utils/productividad.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/utils/statusHelpers.semana5.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m      Tests [22m [1m[32m593 passed[39m[22m[90m (593)[39m
+[2m   Start at [22m 13:48:40
+[2m   Duration [22m 379.20s[2m (tests 39%, transform 32%, environment 13%, import 12%, setup 3%, worker 1%)[22m
+
+[2m    Isolate [22m [33m53 workers spawned[39m[2m · ~2.13s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~54.33s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      75 |    66.28 |   75.57 |   75.68 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.jsx          |     100 |      100 |     100 |     100 |                   
+ src/components    |   91.31 |    85.88 |   86.23 |   93.85 |                   
+  ...sEdificio.jsx |   90.19 |    88.15 |   88.23 |      95 | 87,173            
+  ...itaDialog.jsx |     100 |    78.57 |     100 |     100 | 23,33-34          
+  ...nspeccion.jsx |   96.03 |    89.36 |    92.5 |   98.76 | 153               
+  ...irmDialog.jsx |     100 |      100 |     100 |     100 |                   
+  ...agination.jsx |     100 |    85.71 |     100 |     100 | 8                 
+  Logo.jsx         |     100 |      100 |     100 |     100 |                   
+  ...ageDialog.jsx |     100 |      100 |     100 |     100 |                   
+  PageHeader.jsx   |     100 |      100 |     100 |     100 |                   
+  ...uirements.jsx |     100 |      100 |     100 |     100 |                   
+  PromptDialog.jsx |     100 |      100 |     100 |     100 |                   
+  RoleRoute.jsx    |     100 |      100 |     100 |     100 |                   
+  SearchBar.jsx    |     100 |      100 |     100 |     100 |                   
+  ...nteDialog.jsx |   77.77 |    67.16 |   61.53 |   82.08 | ...35-169,209-211 
+  StatCard.jsx     |     100 |    91.66 |     100 |     100 | 13,18             
+  ...omeBanner.jsx |     100 |      100 |     100 |     100 |                   
+ ...ents/dashboard |   83.33 |    84.78 |   81.25 |    86.2 |                   
+  ...vityPanel.jsx |     100 |     92.3 |     100 |     100 | 40,65             
+  ChartCard.jsx    |     100 |      100 |     100 |     100 |                   
+  ...ardCharts.jsx |   77.77 |    66.66 |      80 |   82.35 | 9-14              
+  ...sPieChart.jsx |   83.33 |       80 |   66.66 |   83.33 | 33                
+ src/config        |     100 |    91.66 |     100 |     100 |                   
+  api.js           |     100 |     87.5 |     100 |     100 | 151               
+  roles.js         |     100 |      100 |     100 |     100 |                   
+ src/constants     |       0 |      100 |     100 |       0 |                   
+  demoUsers.js     |       0 |      100 |     100 |       0 | 1                 
+ src/context       |     100 |     90.9 |     100 |     100 |                   
+  AuthContext.jsx  |     100 |     90.9 |     100 |     100 | 84,110            
+ src/hooks         |     100 |       90 |     100 |     100 |                   
+  ...hboardData.js |     100 |    85.71 |     100 |     100 | 22,44,69          
+  ...atedSearch.js |     100 |      100 |     100 |     100 |                   
+ src/layouts       |   67.71 |    81.81 |   65.85 |   70.37 |                   
+  AuthLayout.jsx   |     100 |      100 |     100 |     100 |                   
+  ...ardLayout.jsx |   67.46 |    80.55 |      65 |   70.09 | ...88,302,363-393 
+ src/pages         |   62.13 |    53.11 |      60 |   63.06 |                   
+  Auditoria.jsx    |     100 |    88.88 |     100 |     100 | 33-35             
+  Buildings.jsx    |   93.93 |    83.33 |   91.66 |   93.93 | 232-233           
+  ...listNorma.jsx |   79.16 |    61.11 |   78.72 |    86.2 | ...46-249,290-305 
+  ...boardHome.jsx |     100 |      100 |     100 |     100 |                   
+  Elevators.jsx    |   94.78 |    82.39 |   90.69 |   96.22 | 128,365,415,419   
+  Encuestas.jsx    |   95.91 |       85 |   86.66 |   95.55 | 96-97             
+  ...tPassword.jsx |     100 |       90 |     100 |     100 | 89,108-121,170    
+  Inspections.jsx  |    0.99 |        0 |       0 |    1.09 | 47-50,70-1742     
+  Landing.jsx      |     100 |      100 |     100 |     100 |                   
+  Login.jsx        |     100 |    93.75 |     100 |     100 | 153               
+  MisEdificios.jsx |   77.77 |    58.33 |      80 |    87.5 | 16                
+  ...uctividad.jsx |   97.91 |       75 |     100 |   97.05 | 63                
+  Register.jsx     |     100 |      100 |     100 |     100 |                   
+  Reports.jsx      |   86.14 |    79.41 |   85.71 |   87.24 | ...65-285,353,471 
+  ...tPassword.jsx |   96.87 |       90 |      80 |     100 | 56,94             
+  Settings.jsx     |    92.3 |      100 |   83.33 |   91.66 | 43                
+  Solicitudes.jsx  |   94.09 |     81.9 |   85.93 |   95.71 | ...23,664,807,870 
+  Users.jsx        |      80 |     65.6 |   67.85 |   81.73 | ...63-371,405-436 
+ ...ges/dashboards |   94.14 |    79.91 |   93.44 |   93.82 |                   
+  ...Dashboard.jsx |   89.55 |    76.53 |   94.73 |   88.33 | 79,89-101         
+  ...Dashboard.jsx |     100 |      100 |     100 |     100 |                   
+  ...Dashboard.jsx |     100 |       95 |     100 |     100 | 44                
+  ...Dashboard.jsx |   93.84 |     70.9 |   84.21 |      95 | 78,271,322        
+  ...Dashboard.jsx |     100 |    83.33 |     100 |     100 | 61,63-66          
+  ...Dashboard.jsx |     100 |      100 |     100 |     100 |                   
+ src/services      |   83.07 |    69.83 |   82.14 |   84.47 |                   
+  apiClient.js     |     100 |    95.23 |     100 |     100 | 29                
+  ...sorService.js |   93.75 |    83.33 |    87.5 |     100 | 18                
+  ...riaService.js |     100 |      100 |     100 |     100 |                   
+  authService.js   |   93.93 |    62.79 |   91.66 |   93.54 | 12,118            
+  ...istService.js |   58.33 |      100 |      50 |   58.33 | 15-19             
+  ...nteService.js |   81.81 |      100 |      80 |   81.81 | 11,16             
+  ...ardService.js |     100 |    96.22 |     100 |     100 | 149,170           
+  ...staService.js |     100 |      100 |     100 |     100 |                   
+  firmaService.js  |     100 |      100 |     100 |     100 |                   
+  ...fiaService.js |      50 |    28.57 |      60 |   53.33 | 15-22             
+  ...rmeService.js |     100 |      100 |     100 |     100 |                   
+  ...nesService.js |     100 |      100 |     100 |     100 |                   
+  ...ionService.js |   70.58 |       50 |    62.5 |      75 | 11-12,18,38       
+  ...ionService.js |   83.33 |      100 |      80 |     100 |                   
+  ...ionService.js |     100 |      100 |     100 |     100 |                   
+  ...rteService.js |    4.76 |        0 |       0 |    6.25 | 7-28              
+  ...tudService.js |   76.92 |       70 |   57.14 |      76 | 15,33,55,65,68,73 
+  ...sorService.js |     100 |      100 |     100 |     100 |                   
+  ...rioService.js |   76.92 |     62.5 |      80 |   83.33 | 11-12             
+ src/theme         |     100 |      100 |     100 |     100 |                   
+  colors.js        |     100 |      100 |     100 |     100 |                   
+  theme.js         |     100 |      100 |     100 |     100 |                   
+ src/utils         |   98.24 |    88.07 |     100 |   99.53 |                   
+  checklist.js     |     100 |       84 |     100 |     100 | 3,19,27,35        
+  ...klistNorma.js |     100 |    85.71 |     100 |     100 | 7,21-22,38,52     
+  correo.js        |     100 |      100 |     100 |     100 |                   
+  edificios.js     |     100 |    96.15 |     100 |     100 | 27                
+  encoding.js      |    90.9 |    94.44 |     100 |   93.33 | 15                
+  fechas.js        |     100 |      100 |     100 |     100 |                   
+  filtroEstado.js  |     100 |      100 |     100 |     100 |                   
+  ...ductividad.js |   93.47 |    73.01 |     100 |     100 | ...45-47,49,55-61 
+  ...specciones.js |     100 |      100 |     100 |     100 |                   
+  ...Validation.js |     100 |      100 |     100 |     100 |                   
+  productividad.js |     100 |    85.71 |     100 |     100 | 26,35             
+  statusHelpers.js |     100 |      100 |     100 |     100 |                   
+  sucursales.js    |     100 |    95.45 |     100 |     100 | 13                
+  tokenStorage.js  |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
+EXIT=0

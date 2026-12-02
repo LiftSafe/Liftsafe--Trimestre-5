@@ -21,6 +21,7 @@ import { useDashboardData } from '../../hooks/useDashboardData';
 import { fetchStats, fetchCharts, fetchUsuarios, fetchInspecciones } from '../../services/dashboardService';
 import { apiGet } from '../../services/apiClient';
 import { usuarioAscensorService } from '../../services/usuarioAscensorService';
+import { hoyLocal } from '../../utils/fechas';
 
 export default function AdminDashboard() {
   const { user } = useAuth();
@@ -41,7 +42,7 @@ export default function AdminDashboard() {
     id_usuario: '',
     id_ascensor: '',
     tipo_asignacion: 'Principal',
-    fecha_asignacion: new Date().toISOString().slice(0, 10),
+    fecha_asignacion: hoyLocal(),
     observaciones: '',
   });
 
@@ -106,7 +107,7 @@ export default function AdminDashboard() {
     setExitoAsignacion('');
     try {
       await usuarioAscensorService.desasignar(id, {
-        fecha_desasignacion: new Date().toISOString().slice(0, 10),
+        fecha_desasignacion: hoyLocal(),
       });
       setExitoAsignacion('Inspector desasignado correctamente');
       await cargarDatosAsignacion();

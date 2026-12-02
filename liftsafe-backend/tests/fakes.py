@@ -4,6 +4,7 @@ Reemplazan la sesión de SQLAlchemy: ningún test necesita MySQL, Docker ni la B
 de desarrollo. Cada consulta devuelve lo que el test dejó preparado.
 """
 import time
+from datetime import datetime
 from types import SimpleNamespace
 
 from jose import jwt
@@ -21,7 +22,7 @@ class FakeQuery:
     def _chain(self, *_args, **_kwargs):
         return self
 
-    join = outerjoin = filter = filter_by = order_by = group_by = distinct = limit = offset = _chain
+    join = outerjoin = filter = filter_by = order_by = group_by = distinct = limit = offset = options = _chain
 
     def first(self):
         return self._session._next(self._session.firsts, None)
@@ -92,11 +93,31 @@ class FakeSession:
     def commit(self):
         self.commits += 1
 
+    def rollback(self):
+        self.rollbacks = getattr(self, "rollbacks", 0) + 1
+
     def refresh(self, obj):
-        # Simula que la BD asignó la clave primaria al insertar
-        pk = sa_inspect(obj).mapper.primary_key[0].name
+        # Simula que la BD asignó la clave primaria al insertar y la fecha de
+        # registro por defecto (DEFAULT current_timestamp() de MySQL)
+        try:
+            pk = sa_inspect(obj).mapper.primary_key[0].name
+        except Exception:
+            return  # fila simulada (SimpleNamespace): ya trae sus datos
         if getattr(obj, pk) is None:
             setattr(obj, pk, 99)
+        if hasattr(obj, "fecha_registro") and getattr(obj, "fecha_registro") is None:
+            obj.fecha_registro = datetime.now()
+
+    def flush(self):
+        # Semana 7: flush() asigna la clave primaria a lo agregado (como MySQL)
+        for obj in self.added:
+            try:
+                mapper = sa_inspect(obj).mapper
+            except Exception:
+                continue
+            pk = mapper.primary_key[0].name
+            if getattr(obj, pk, None) is None:
+                setattr(obj, pk, 99)
 
     def close(self):
         pass

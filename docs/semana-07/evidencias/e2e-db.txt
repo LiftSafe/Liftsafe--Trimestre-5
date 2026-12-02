@@ -1,0 +1,8 @@
+﻿=== e2e-db.txt  2026-12-01 14:02:47 ===
+Puerto 3306: :: -> mysqld (C:\xampp\mysql\bin\mysqld.exe)
+Conectado como root en 127.0.0.1
+Servidor: 10.4.32-MariaDB
+01-esquema.sql: 206 sentencias
+02-semilla-e2e.sql: 2 sentencias
+Usuarios de prueba: admin.e2e@example.com, asesor.e2e@example.com, cliente.e2e@example.com
+EXIT=0

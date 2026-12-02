@@ -20,6 +20,7 @@ import { fetchInspecciones, fetchCharts } from '../../services/dashboardService'
 import { solicitudService } from '../../services/solicitudService';
 import { programacionService } from '../../services/programacionService';
 import { usuarioService } from '../../services/usuarioService';
+import { hoyLocal } from '../../utils/fechas';
 
 const style = {
   position: 'absolute',
@@ -133,7 +134,7 @@ export default function CoordinadorDashboard() {
     e.preventDefault();
     // FIX: este campo no tenia limite -> se podia asignar un inspector para
     // una fecha ya pasada (ver el mismo fix en Solicitudes.jsx).
-    const hoyStr = new Date().toISOString().slice(0, 10);
+    const hoyStr = hoyLocal();
     if (formData.fecha_programada && formData.fecha_programada < hoyStr) {
       setMessageDialog({ open: true, title: 'Error', message: 'No se puede agendar en una fecha anterior a hoy', severity: 'error' });
       return;
@@ -288,7 +289,7 @@ export default function CoordinadorDashboard() {
               sx={{ mb: 2 }}
               slotProps={{
                 inputLabel: { shrink: true },
-                htmlInput: { min: new Date().toISOString().slice(0, 10) },
+                htmlInput: { min: hoyLocal() },
               }}
               required
             />
