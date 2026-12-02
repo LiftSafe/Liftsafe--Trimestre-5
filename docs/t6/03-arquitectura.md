@@ -4,6 +4,11 @@
 
 ## Vista general
 
+![Arquitectura de LiftSafe](../diagramas/01-arquitectura.png)
+
+Recorrido de los datos por cada carpeta del código: [02-viaje-del-json.png](../diagramas/02-viaje-del-json.png).
+Versión en Mermaid (se dibuja sola en GitHub):
+
 ```mermaid
 flowchart LR
     subgraph Usuarios

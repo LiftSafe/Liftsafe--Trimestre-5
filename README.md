@@ -54,55 +54,56 @@
 ## Estructura del Proyecto
 
 ```
-LiftSafe/
-├── liftsafe-backend/          # Backend 1: API REST principal (FastAPI)
-├── api-t6/                    # Backend 4: API de integración con JWT (Express + Prisma)
-├── docs/t6/                   # Documentación de cierre T6 (pruebas, defectos, arquitectura)
+Liftsafe--Trimestre-5/
+├── LiftSafe_FrontendV2/        # Frontend: React 19 + Vite + MUI
+│   └── src/
+│       ├── pages/              # Pantallas (una por módulo) y dashboards por rol
+│       ├── components/         # Piezas reutilizables (menú, rutas protegidas, buscador)
+│       ├── services/           # Llamadas al backend; apiClient.js agrega el token JWT
+│       ├── config/roles.js     # Qué pantallas y acciones tiene cada rol
+│       ├── context/            # Sesión del usuario
+│       └── utils/              # Fechas, validaciones, colores de estado
+│
+├── liftsafe-backend/           # Backend 1: API principal (FastAPI + SQLAlchemy + MySQL)
 │   ├── app/
-│   │   ├── main.py             # Punto de entrada
-│   │   ├── config.py           # Configuración
-│   │   ├── database.py         # Conexión a MySQL
-│   │   ├── models/             # Modelos SQLAlchemy
-│   │   ├── routes/             # Endpoints de la API
-│   │   │   ├── auth.py         # Login / JWT
-│   │   │   ├── usuarios.py     # CRUD Usuarios
-│   │   │   ├── ascensores.py   # CRUD Ascensores
-│   │   │   ├── inspecciones.py # CRUD Inspecciones
-│   │   │   ├── informes.py     # CRUD Informes + PDF
-│   │   │   ├── fotografias.py  # CRUD Fotografías
-│   │   │   ├── programacion.py # CRUD Programación
-│   │   │   ├── usuario_ascensor.py  # CRUD Asignaciones
-│   │   │   ├── checklist.py    # Checklist de inspección
-│   │   │   ├── observaciones.py# Observaciones técnicas
-│   │   │   ├── solicitudes.py  # Solicitudes de servicio
-│   │   │   ├── auditoria.py    # Registro de auditoría
-│   │   │   ├── dashboard.py    # Estadísticas
-│   │   │   └── vistas.py       # Vistas SQL
-│   │   ├── schemas/            # Esquemas Pydantic
-│   │   ├── controllers/        # Lógica de negocio
-│   │   └── utils/              # Utilidades (auth, validaciones)
-│   ├── uploads/                # Archivos subidos
-│   ├── requirements.txt        # Dependencias Python
-│   └── .venv/                  # Entorno virtual
+│   │   ├── main.py             # Punto de entrada, CORS y routers
+│   │   ├── routes/             # Endpoints (auth, usuarios, ascensores, solicitudes, inspecciones…)
+│   │   ├── schemas/            # Validación de entrada y salida (Pydantic)
+│   │   ├── controllers/        # Lógica pesada: login, informe PDF, correo
+│   │   ├── models/             # Tablas como clases (SQLAlchemy)
+│   │   └── utils/              # JWT y roles, cifrado AES-256, auditoría
+│   ├── migrations/             # Cambios de la base en .sql
+│   └── tests/                  # pytest: unitarias, API, regresión e integración
 │
-├── LiftSafe_FrontendV2/       # Aplicación React
-│   ├── src/
-│   │   ├── components/         # Componentes reutilizables
-│   │   ├── pages/              # Páginas principales
-│   │   ├── hooks/              # Custom hooks
-│   │   ├── context/            # Contextos React
-│   │   ├── services/           # Llamadas a la API
-│   │   └── assets/             # Imágenes y estilos
-│   ├── public/
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+├── api-t6/                     # Backend 4: API de integración (Express + Prisma + PostgreSQL + JWT)
+├── api-semana04/               # Backend 2: semana 4 (Express + Zod, datos en memoria)
+├── api-semana05/               # Backend 3: semana 5 (Express + Prisma + PostgreSQL)
+├── e2e/                        # Pruebas E2E con Playwright (flujos críticos, tiempos, mutantes)
 │
-├── liftsafe_db.sql            # Script de base de datos
-├── Checklist_Verificacion_LiftSafe.docx
-├── CRUD_Verificacion_Modulos.docx
+├── docs/                       # Toda la documentación → ver docs/README.md
+│   ├── entregables/            # Documentos Word para el instructor
+│   ├── diagramas/              # Arquitectura, viaje del JSON, cobertura de pruebas (PNG + fuentes)
+│   ├── t6/                     # Cierre T6: plan, matriz, defectos, reporte, deuda técnica
+│   └── semana-07/              # Reto E2E de la semana 7 y su evidencia
+│
+├── docker/ · docker-compose.yml          # Despliegue con Docker
+├── docker-compose.test.yml               # MySQL 8 de pruebas (puerto 3307)
 └── README.md
 ```
+
+La base de datos (`liftsafe_db.sql`) **no está en el repositorio** porque tiene datos de personas: pídela al equipo.
+
+## Documentación
+
+Índice completo en **[docs/README.md](docs/README.md)**. Lo más importante:
+
+| Documento | Para qué |
+|---|---|
+| [Arquitectura, viaje del JSON y pruebas](docs/entregables/LiftSafe_Arquitectura_JSON_y_Pruebas.docx) (Word) | Entregable para el instructor con los tres diagramas |
+| [Cierre T6](docs/t6/README.md) | Lista de chequeo T6 con su evidencia |
+| [Diagramas](docs/diagramas/) | Imágenes listas para presentaciones |
+
+![Arquitectura de LiftSafe](docs/diagramas/01-arquitectura.png)
 
 ## Instalación Paso a Paso
 
@@ -186,16 +187,21 @@ La aplicación queda en http://localhost:5173
 ### 4. Pruebas
 
 Plan, matriz de casos, reporte y defectos: **[docs/t6/](docs/t6/README.md)**.
+Diagrama de qué cubre cada tipo de prueba: [docs/diagramas/03-cobertura-de-pruebas.png](docs/diagramas/03-cobertura-de-pruebas.png).
+
+Última ejecución (1 de diciembre de 2026): frontend **593/593** (75,68 %), backend **419 pasan** (76,21 %),
+E2E **128/128** repitiendo 5 veces, api-t6 **37/37** (93,96 %).
 
 | Qué | Comando | Nivel |
 |---|---|---|
-| Backend FastAPI | `cd liftsafe-backend && uv run pytest` | Unitarias, API, regresión · cobertura ≥ 64 % |
+| Backend FastAPI | `cd liftsafe-backend && uv run pytest` | Unitarias, API, regresión · cobertura ≥ 76 % |
 | Linter Python (PEP 8) | `cd liftsafe-backend && uv run ruff check app tests` | Estática |
-| Frontend React | `cd LiftSafe_FrontendV2 && npm test` | Unitarias y de componentes · cobertura ≥ 54 % |
+| Frontend React | `cd LiftSafe_FrontendV2 && npm test` | Unitarias y de componentes · cobertura ≥ 75 % |
 | Linter frontend | `cd LiftSafe_FrontendV2 && npx eslint .` | Estática |
 | 4.° backend (api-t6) | `cd api-t6 && npm run test:cov` | Unitarias, API e integración con base de pruebas |
 | Postman (api-t6) | `cd api-t6 && npx newman run postman/LiftSafe-T6.postman_collection.json` | Contrato HTTP (19 tests) |
-| E2E | `cd e2e && npx playwright test` | Navegador |
+| E2E | `cd e2e && npx playwright test` | Navegador real (Playwright) contra la base `liftsafe_test` |
+| Semana 7 completa | VS Code → *Run Task* → "LiftSafe: S7 - todo (vitest, pytest, E2E x5)" | Deja los resultados en `docs/semana-07/evidencias/` |
 | **Todo y con evidencia** | VS Code → *Run Task* → "LiftSafe: T6 - ejecutar todas las pruebas y guardar evidencia" | Deja los resultados en `docs/t6/evidencias/` |
 
 Las pruebas **no usan la base de desarrollo**: el backend usa una sesión falsa y el 4.° backend
@@ -315,7 +321,7 @@ El backend lee su configuración de `liftsafe-backend/.env` (obligatorio). Cópi
 
 ## Notas de Seguridad
 
-- Las contraseñas se almacenan con cifrado AES en la base de datos
+- Las contraseñas y las firmas se almacenan cifradas con AES-256-GCM; la clave vive en `liftsafe-backend/.env`, que no se sube
 - La autenticación usa tokens JWT con expiración de 30 minutos
 - El acceso a endpoints está restringido por roles
 - Las vistas SQL (`vista_usuarios_segura`, `vista_resumen_inspecciones`) ocultan datos sensibles
@@ -323,4 +329,4 @@ El backend lee su configuración de `liftsafe-backend/.env` (obligatorio). Cópi
 ---
 
 **Proyecto académico - SENA**  
-*Trimestre 5 - 2026*
+*ADSO 228118 · ficha 3228973A · Trimestres 5 y 6 · 2026*
