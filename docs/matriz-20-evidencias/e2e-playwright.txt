@@ -1,0 +1,39 @@
+﻿=== e2e-suite.txt  2026-12-01 20:49:50 ===
+[WebServer] INFO:     Started server process [12908]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+Running 28 tests using 4 workers
+
+  ✓   1 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de admin por API (397ms)
+  ✓   2 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de asesor por API (413ms)
+  ✓   3 [setup] › tests\auth.setup.js:13:3 › prepara la sesión de cliente por API (375ms)
+  ✓   4 [chromium] › tests\01-login-formulario.spec.js:3:1 › should show the login form with email, password and submit button (7.5s)
+  ✓   5 [chromium] › tests\03-recuperar-contrasena.spec.js:5:1 › should open the password recovery form from the login link (7.6s)
+  ✓   6 [chromium] › tests\02-login-ir-a-registro.spec.js:3:1 › should go to the register page from the login link (7.8s)
+  ✓   7 [chromium] › tests\04-registro-contrasena-debil.spec.js:3:1 › should reject a weak password when registering (8.8s)
+  ✓   9 [chromium] › tests\06-login-api-con-errores.spec.js:12:1 › should show the server error when the API is down (500) (6.5s)
+  ✓  10 [chromium] › tests\06-login-api-con-errores.spec.js:27:1 › should show the credentials error when the API responds 401 (7.5s)
+  ✓   8 [chromium] › tests\05-registro-contrasenas-distintas.spec.js:3:1 › should show an error when the two passwords do not match (8.1s)
+  ✓  11 [chromium] › tests\07-registro-ui-contra-bd-real.spec.js:9:1 › should register a new client through the UI and land on the dashboard (7.7s)
+  ✓  12 [chromium] › tests\08-login-con-cliente-creado-por-api.spec.js:8:1 › should log in through the UI with a client created through the API (5.8s)
+  ✓  13 [chromium] › tests\08-login-con-cliente-creado-por-api.spec.js:30:1 › should reject a wrong password for a client created through the API (6.2s)
+  ✓  14 [chromium] › tests\flujo1-acceso.spec.js:12:3 › Flujo 1 · Iniciar sesión y acceso por rol › el asesor inicia sesión y ve solo el menú de su rol (6.8s)
+  ✓  15 [chromium] › tests\flujo1-acceso.spec.js:26:3 › Flujo 1 · Iniciar sesión y acceso por rol › con una contraseña incorrecta muestra el error y no entra (5.9s)
+  ✓  16 [chromium] › tests\flujo1-acceso.spec.js:41:5 › Flujo 1 · Iniciar sesión y acceso por rol › con la sesión del cliente › si abre una pantalla sin permiso (Usuarios) vuelve a su inicio (5.4s)
+  ✓  19 [chromium] › tests\flujo2-crear-cliente.spec.js:51:3 › Flujo 2 · El asesor registra un cliente › si las contraseñas no coinciden avisa sin enviar nada al servidor (7.6s)
+  ✓  17 [chromium] › tests\flujo2-crear-cliente.spec.js:20:3 › Flujo 2 · El asesor registra un cliente › crea el cliente y queda en la lista con el rol Cliente (9.2s)
+  ✓  18 [chromium] › tests\flujo2-crear-cliente.spec.js:36:3 › Flujo 2 · El asesor registra un cliente › si el correo ya está registrado lo dice y no cierra el formulario (9.0s)
+  ✓  20 [chromium] › tests\flujo3-solicitud.spec.js:15:3 › Flujo 3 · El cliente solicita una inspección › crea la solicitud y queda Pendiente en su lista (8.9s)
+  ✓  21 [chromium] › tests\flujo3-solicitud.spec.js:33:3 › Flujo 3 · El cliente solicita una inspección › no deja pedir una fecha que ya pasó (8.6s)
+  ✓  22 [chromium] › tests\flujo3-solicitud.spec.js:48:3 › Flujo 3 · El cliente solicita una inspección › si no elige ascensor le pide elegirlo (8.4s)
+  ✓  23 [chromium] › tests\tiempos.spec.js:40:3 › Doble envío (POST retrasado + doble clic) › flujo 1: doble clic en "Iniciar sesión" manda un solo login (7.8s)
+  ✓  24 [chromium] › tests\tiempos.spec.js:56:5 › Doble envío (POST retrasado + doble clic) › asesor › flujo 2: doble clic en "Crear cliente" crea un solo cliente (10.1s)
+  ✓  26 [chromium] › tests\tiempos.spec.js:97:5 › Red lenta (GET de carga retrasados) › asesor › flujo 2: si crea un cliente antes de que cargue la lista, el cliente no se pierde (8.1s)
+  ✓  27 [chromium] › tests\tiempos.spec.js:125:5 › Red lenta (GET de carga retrasados) › cliente › flujo 3: mientras cargan sus ascensores no puede abrir una solicitud a medias (8.5s)
+  ✓  25 [chromium] › tests\tiempos.spec.js:75:5 › Doble envío (POST retrasado + doble clic) › cliente › flujo 3: doble clic en "Crear" deja una sola solicitud (10.4s)
+  ✓  28 [chromium] › tests\tiempos.spec.js:150:3 › Hora del día (reloj del navegador fijado) › flujo 3: a las 10 p. m. acepta la fecha de hoy (7.4s)
+
+  28 passed (1.0m)
+EXIT=0

@@ -1,0 +1,216 @@
+﻿=== backend-pytest.txt  2026-12-01 20:46:57 ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Scripts\python.exe
+rootdir: C:\src\Liftsafe--Trimestre-5\liftsafe-backend
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0, mock-3.15.1
+collecting ... collected 111 items
+
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['Abcdefg1'] PASSED [  0%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['Clave135!'] PASSED [  1%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['abc'] PASSED [  2%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['ABCDEFG1'] PASSED [  3%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['abcdefg1'] PASSED [  4%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['Abcdefgh'] PASSED [  5%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['Abc12345'] PASSED [  6%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida['Clave987!'] PASSED [  7%]
+tests/test_password_validator.py::test_errores_coinciden_con_tabla_compartida[''] PASSED [  8%]
+tests/test_password_validator.py::test_has_consecutive_digits[123-True] PASSED [  9%]
+tests/test_password_validator.py::test_has_consecutive_digits[987-True] PASSED [  9%]
+tests/test_password_validator.py::test_has_consecutive_digits[a456b-True] PASSED [ 10%]
+tests/test_password_validator.py::test_has_consecutive_digits[135-False] PASSED [ 11%]
+tests/test_password_validator.py::test_has_consecutive_digits[12-False] PASSED [ 12%]
+tests/test_password_validator.py::test_has_consecutive_digits[abc-False] PASSED [ 13%]
+tests/test_password_validator.py::test_validate_password_acepta_contrasena_valida PASSED [ 14%]
+tests/test_password_validator.py::test_validate_password_lanza_value_error_con_el_primer_error PASSED [ 15%]
+tests/test_api_usuarios_doble_envio.py::test_el_segundo_envio_simultaneo_responde_409_y_no_500 PASSED [ 16%]
+tests/test_api_usuarios_doble_envio.py::test_el_primer_envio_crea_el_cliente PASSED [ 17%]
+tests/test_api_ascensores.py::test_crear_ascensor_responde_201_con_mensaje_e_id PASSED [ 18%]
+tests/test_api_ascensores.py::test_crear_ascensor_con_capacidad_no_numerica_responde_422_con_el_campo PASSED [ 18%]
+tests/test_api_ascensores.py::test_crear_ascensor_de_un_cliente_inexistente_responde_404 PASSED [ 19%]
+tests/test_api_ascensores.py::test_editar_ascensor_inexistente_responde_404 PASSED [ 20%]
+tests/test_api_ascensores.py::test_eliminar_ascensor_responde_200_y_borra_el_registro PASSED [ 21%]
+tests/test_api_ascensores.py::test_eliminar_ascensor_inexistente_responde_404 PASSED [ 22%]
+tests/test_reset_codes.py::test_codigo_correcto_y_vigente_es_valido PASSED [ 23%]
+tests/test_reset_codes.py::test_codigo_se_puede_usar_una_sola_vez PASSED [ 24%]
+tests/test_reset_codes.py::test_correo_sin_codigo_es_invalido PASSED     [ 25%]
+tests/test_reset_codes.py::test_codigo_incorrecto_es_invalido_y_no_se_consume PASSED [ 26%]
+tests/test_reset_codes.py::test_codigo_vencido_es_invalido_y_se_elimina PASSED [ 27%]
+tests/test_reset_codes.py::test_acepta_el_codigo_como_numero PASSED      [ 27%]
+tests/test_reset_codes.py::test_genera_un_codigo_de_6_digitos_que_vence_en_una_hora PASSED [ 28%]
+tests/test_reset_codes.py::test_vencimiento_del_codigo_en_el_valor_limite[un-segundo-antes] PASSED [ 29%]
+tests/test_reset_codes.py::test_vencimiento_del_codigo_en_el_valor_limite[instante-exacto] PASSED [ 30%]
+tests/test_reset_codes.py::test_vencimiento_del_codigo_en_el_valor_limite[un-microsegundo-despues] PASSED [ 31%]
+tests/test_reset_codes.py::test_codigo_generado_vence_exactamente_una_hora_despues PASSED [ 32%]
+tests/test_reset_codes.py::test_codigo_de_un_correo_no_sirve_para_otro PASSED [ 33%]
+tests/test_reset_codes.py::test_pedir_un_codigo_nuevo_invalida_el_anterior PASSED [ 34%]
+tests/test_autenticacion.py::test_token_de_reset_devuelve_el_correo PASSED [ 35%]
+tests/test_autenticacion.py::test_un_token_de_acceso_no_sirve_como_token_de_reset PASSED [ 36%]
+tests/test_autenticacion.py::test_un_token_basura_no_sirve_como_token_de_reset PASSED [ 36%]
+tests/test_autenticacion.py::test_token_de_acceso_vencido_no_se_puede_decodificar PASSED [ 37%]
+tests/test_autenticacion.py::test_hash_password_cifra_con_aes_256_y_se_puede_descifrar PASSED [ 38%]
+tests/test_autenticacion.py::test_verify_password_acepta_la_clave_correcta PASSED [ 39%]
+tests/test_autenticacion.py::test_verify_password_rechaza_clave_incorrecta_o_usuario_sin_clave PASSED [ 40%]
+tests/test_autenticacion.py::test_verify_password_acepta_el_formato_viejo_y_lo_pasa_a_aes_256 PASSED [ 41%]
+tests/test_autenticacion.py::test_verify_password_sin_bd_es_falso PASSED [ 42%]
+tests/test_autenticacion.py::test_authenticate_user_devuelve_el_usuario_con_clave_correcta PASSED [ 43%]
+tests/test_autenticacion.py::test_authenticate_user_devuelve_none_con_clave_incorrecta PASSED [ 44%]
+tests/test_autenticacion.py::test_authenticate_user_devuelve_none_si_el_correo_no_existe PASSED [ 45%]
+tests/test_autenticacion.py::test_los_codigos_se_guardan_y_se_leen_de_un_archivo PASSED [ 45%]
+tests/test_autenticacion.py::test_sin_archivo_de_codigos_se_empieza_vacio PASSED [ 46%]
+tests/test_autenticacion.py::test_get_current_user_usa_user_id_y_rol_del_token PASSED [ 47%]
+tests/test_autenticacion.py::test_get_current_user_busca_por_correo_cuando_el_token_solo_trae_sub PASSED [ 48%]
+tests/test_autenticacion.py::test_get_current_user_responde_404_si_el_correo_del_token_no_existe PASSED [ 49%]
+tests/test_autenticacion.py::test_get_current_user_completa_el_rol_desde_la_bd PASSED [ 50%]
+tests/test_autenticacion.py::test_get_current_user_usa_un_rol_generico_si_el_usuario_no_existe PASSED [ 51%]
+tests/test_autenticacion.py::test_get_current_user_rechaza_un_token_sin_identidad PASSED [ 52%]
+tests/test_autenticacion.py::test_get_current_user_rechaza_un_token_invalido PASSED [ 53%]
+tests/test_autenticacion.py::test_require_admin_rechaza_a_los_demas_roles[Cliente] PASSED [ 54%]
+tests/test_autenticacion.py::test_require_admin_rechaza_a_los_demas_roles[Inspector] PASSED [ 54%]
+tests/test_autenticacion.py::test_require_admin_rechaza_a_los_demas_roles[None] PASSED [ 55%]
+tests/test_autenticacion.py::test_require_admin_deja_pasar_al_administrador PASSED [ 56%]
+tests/test_autenticacion.py::test_require_coordinador_acepta_coordinador_y_administrador[Administrador] PASSED [ 57%]
+tests/test_autenticacion.py::test_require_coordinador_acepta_coordinador_y_administrador[Coordinador] PASSED [ 58%]
+tests/test_autenticacion.py::test_require_coordinador_rechaza_a_un_inspector PASSED [ 59%]
+tests/test_autenticacion.py::test_require_inspector_solo_acepta_inspectores PASSED [ 60%]
+tests/test_autenticacion.py::test_rol_desde_la_peticion_devuelve_rol_sub_y_user_id PASSED [ 61%]
+tests/test_autenticacion.py::test_rol_desde_la_peticion_exige_token PASSED [ 62%]
+tests/test_autenticacion.py::test_rol_desde_la_peticion_rechaza_token_invalido PASSED [ 63%]
+tests/test_autenticacion.py::test_get_current_user_role_devuelve_los_datos_del_token PASSED [ 63%]
+tests/test_autenticacion.py::test_get_current_user_role_rechaza_token_invalido PASSED [ 64%]
+tests/test_autenticacion.py::test_require_admin_from_request_solo_acepta_administradores PASSED [ 65%]
+tests/test_autenticacion.py::test_login_correcto_devuelve_un_token PASSED [ 66%]
+tests/test_autenticacion.py::test_login_con_credenciales_incorrectas_responde_401 PASSED [ 67%]
+tests/test_autenticacion.py::test_registro_correcto_guarda_al_cliente_y_confirma PASSED [ 68%]
+tests/test_autenticacion.py::test_registro_con_correo_repetido_responde_409_y_no_guarda PASSED [ 69%]
+tests/test_autenticacion.py::test_registro_sin_rol_cliente_configurado_responde_400 PASSED [ 70%]
+tests/test_autenticacion.py::test_registro_con_otro_rol_es_rechazado_por_validacion PASSED [ 71%]
+tests/test_autenticacion.py::test_reset_clave_con_codigo_valido_cambia_la_clave PASSED [ 72%]
+tests/test_autenticacion.py::test_reset_clave_con_codigo_invalido_responde_400_y_no_toca_la_bd PASSED [ 72%]
+tests/test_autenticacion.py::test_me_con_token_basura_responde_401 PASSED [ 73%]
+tests/test_autenticacion.py::test_me_con_token_sin_correo_responde_401 PASSED [ 74%]
+tests/test_autenticacion.py::test_me_de_un_usuario_que_ya_no_existe_responde_404 PASSED [ 75%]
+tests/test_autenticacion.py::test_crear_inspeccion_acepta_la_fecha_como_texto_y_aplica_valores_por_defecto PASSED [ 76%]
+tests/test_cierre_inspeccion.py::test_inspeccion_cerrada_no_se_modifica[Pendiente firma cliente] PASSED [ 77%]
+tests/test_cierre_inspeccion.py::test_inspeccion_cerrada_no_se_modifica[Pendiente revisi\xf3n] PASSED [ 78%]
+tests/test_cierre_inspeccion.py::test_inspeccion_cerrada_no_se_modifica[Finalizada] PASSED [ 79%]
+tests/test_cierre_inspeccion.py::test_inspeccion_cerrada_no_se_modifica[Aprobada] PASSED [ 80%]
+tests/test_cierre_inspeccion.py::test_inspeccion_abierta_se_puede_editar[Programada] PASSED [ 81%]
+tests/test_cierre_inspeccion.py::test_inspeccion_abierta_se_puede_editar[En Progreso] PASSED [ 81%]
+tests/test_cierre_inspeccion.py::test_cuenta_los_items_sin_calificar PASSED [ 82%]
+tests/test_cierre_inspeccion.py::test_no_deja_finalizar_con_items_pendientes PASSED [ 83%]
+tests/test_cierre_inspeccion.py::test_deja_finalizar_con_todo_calificado PASSED [ 84%]
+tests/test_foto_obligatoria.py::test_item_no_cumple_sin_foto_queda_pendiente PASSED [ 85%]
+tests/test_foto_obligatoria.py::test_item_no_cumple_con_foto_no_queda_pendiente PASSED [ 86%]
+tests/test_foto_obligatoria.py::test_mensaje_en_singular_y_plural PASSED [ 87%]
+tests/test_foto_obligatoria.py::test_sin_items_no_cumple_no_exige_nada PASSED [ 88%]
+tests/test_foto_obligatoria.py::test_bloquea_si_falta_la_foto PASSED     [ 89%]
+tests/test_foto_obligatoria.py::test_deja_pasar_si_todas_tienen_foto PASSED [ 90%]
+tests/test_regresion_defectos.py::test_def01_error_500_incluye_cors_para_el_frontend PASSED [ 90%]
+tests/test_regresion_defectos.py::test_def01_error_500_no_abre_cors_a_otros_dominios PASSED [ 91%]
+tests/test_regresion_defectos.py::test_def02_nombre_de_grupo_muy_corto_se_rechaza[o] PASSED [ 92%]
+tests/test_regresion_defectos.py::test_def02_nombre_de_grupo_muy_corto_se_rechaza[ab] PASSED [ 93%]
+tests/test_regresion_defectos.py::test_def02_nombre_de_grupo_muy_corto_se_rechaza[   o  ] PASSED [ 94%]
+tests/test_regresion_defectos.py::test_def02_nombre_valido_se_acepta PASSED [ 95%]
+tests/test_regresion_defectos.py::test_def03_productividad_filtra_por_fecha_de_terminacion PASSED [ 96%]
+tests/test_regresion_defectos.py::test_mej01_inspector_asignado_recoge_firma_presencial PASSED [ 97%]
+tests/test_regresion_defectos.py::test_mej01_firma_presencial_exige_nombre_y_documento PASSED [ 98%]
+tests/test_regresion_defectos.py::test_mej01_firma_presencial_exige_que_el_inspector_firme_primero PASSED [ 99%]
+tests/test_regresion_defectos.py::test_mej01_otro_inspector_no_puede_firmar_por_el_cliente PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+app\database.py:27
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\database.py:27: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+app\schemas\schemas.py:17
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:17: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class UsuarioResponse(BaseModel):
+
+app\schemas\schemas.py:32
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AscensorResponse(BaseModel):
+
+app\schemas\schemas.py:44
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:44: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class InspeccionResponse(BaseModel):
+
+app\schemas\schemas.py:187
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:187: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class UsuarioAscensorResponse(UsuarioAscensorBase):
+
+app\schemas\schemas.py:199
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:199: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AuditoriaResponse(BaseModel):
+
+app\schemas\schemas.py:235
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:235: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SolicitudResponse(SolicitudBase):
+
+app\schemas\schemas.py:284
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:284: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProgramacionResponse(BaseModel):
+
+app\schemas\schemas.py:315
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:315: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificacionResponse(NotificacionBase):
+
+app\schemas\schemas.py:349
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:349: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DetalleChecklistResponse(DetalleChecklistBase):
+
+app\schemas\schemas.py:356
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:356: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ChecklistItemResponse(BaseModel):
+
+app\schemas\schemas.py:369
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:369: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ChecklistCategoriaResponse(BaseModel):
+
+app\schemas\schemas.py:402
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:402: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ObservacionResponse(ObservacionBase):
+
+app\schemas\schemas.py:421
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\schemas\schemas.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FotografiaResponse(FotografiaBase):
+
+tests/test_reset_codes.py::test_codigo_correcto_y_vigente_es_valido
+tests/test_reset_codes.py::test_codigo_se_puede_usar_una_sola_vez
+tests/test_reset_codes.py::test_codigo_incorrecto_es_invalido_y_no_se_consume
+tests/test_reset_codes.py::test_codigo_vencido_es_invalido_y_se_elimina
+tests/test_reset_codes.py::test_acepta_el_codigo_como_numero
+tests/test_reset_codes.py::test_codigo_de_un_correo_no_sirve_para_otro
+tests/test_reset_codes.py::test_codigo_de_un_correo_no_sirve_para_otro
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\tests\test_reset_codes.py:22: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    ac._reset_codes[correo] = {"code": code, "expires": datetime.utcnow() + vence_en}
+
+tests/test_reset_codes.py: 10 warnings
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\controllers\auth_controller.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    if datetime.utcnow() > entry["expires"]:
+
+tests/test_reset_codes.py::test_genera_un_codigo_de_6_digitos_que_vence_en_una_hora
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\tests\test_reset_codes.py:59: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    antes = datetime.utcnow()
+
+tests/test_reset_codes.py::test_genera_un_codigo_de_6_digitos_que_vence_en_una_hora
+tests/test_reset_codes.py::test_pedir_un_codigo_nuevo_invalida_el_anterior
+tests/test_reset_codes.py::test_pedir_un_codigo_nuevo_invalida_el_anterior
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\controllers\auth_controller.py:46: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "expires": datetime.utcnow() + timedelta(hours=1)
+
+tests/test_autenticacion.py::test_token_de_reset_devuelve_el_correo
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\controllers\auth_controller.py:100: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + timedelta(hours=1)
+
+tests/test_autenticacion.py: 15 warnings
+  C:\src\Liftsafe--Trimestre-5\liftsafe-backend\app\controllers\auth_controller.py:95: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + (expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 111 passed, 52 warnings in 2.62s =======================
+EXIT=0
