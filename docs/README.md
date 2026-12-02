@@ -9,7 +9,12 @@
 | [LiftSafe_Arquitectura_JSON_y_Pruebas.docx](entregables/LiftSafe_Arquitectura_JSON_y_Pruebas.docx) | Arquitectura del sistema, recorrido del JSON por cada carpeta del código y estrategia de pruebas con resultados (T6) |
 | [Checklist_Verificacion_LiftSafe.docx](entregables/Checklist_Verificacion_LiftSafe.docx) | Lista de verificación del sistema |
 | [CRUD_Verificacion_Modulos.docx](entregables/CRUD_Verificacion_Modulos.docx) | Verificación del CRUD de cada módulo |
+| [Matriz_20_casos_de_prueba.docx](entregables/Matriz_20_casos_de_prueba.docx) | 20 casos de prueba positivos y negativos con datos, pasos y resultado esperado |
 | [LiftSafe_Guia_de_flujo.docx](entregables/LiftSafe_Guia_de_flujo.docx) | Guía del flujo de uso de la aplicación |
+
+## Matriz de casos de prueba
+
+[matriz-20-casos-de-prueba.md](matriz-20-casos-de-prueba.md): 20 casos (10 positivos y 10 negativos) con datos, pasos y resultado esperado. También en Word: [entregables/Matriz_20_casos_de_prueba.docx](entregables/Matriz_20_casos_de_prueba.docx).
 
 ## Diagramas — [`diagramas/`](diagramas/)
 

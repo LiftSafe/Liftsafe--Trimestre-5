@@ -100,6 +100,7 @@ La base de datos (`liftsafe_db.sql`) **no está en el repositorio** porque tiene
 | Documento | Para qué |
 |---|---|
 | [Arquitectura, viaje del JSON y pruebas](docs/entregables/LiftSafe_Arquitectura_JSON_y_Pruebas.docx) (Word) | Entregable para el instructor con los tres diagramas |
+| [Matriz de 20 casos de prueba](docs/matriz-20-casos-de-prueba.md) | 10 positivos y 10 negativos con datos, pasos y resultado esperado |
 | [Cierre T6](docs/t6/README.md) | Lista de chequeo T6 con su evidencia |
 | [Diagramas](docs/diagramas/) | Imágenes listas para presentaciones |
 
